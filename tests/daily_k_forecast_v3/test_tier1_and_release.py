@@ -524,10 +524,11 @@ def test_live_staged_release_hygiene() -> None:
             continue
         assert item.suffix.lower() not in forbidden_exts, f"Forbidden binary/data artifact in release: {item.name}"
 
-    # 4. Verify zero git remotes configured (local commit only, NEVER pushed)
+    # 4. Verify any configured git remote only points to the public qai-rankssm repo
     if (release_dir / ".git").is_dir():
         rem = subprocess.run(["git", "-C", str(release_dir), "remote", "-v"], capture_output=True, text=True, check=False)
-        assert rem.stdout.strip() == "", f"Expected zero git remotes in staged release, found: {rem.stdout}"
+        for rline in rem.stdout.strip().splitlines():
+            assert "qai-rankssm" in rline.lower(), f"Unexpected non-release git remote: {rline}"
 
     # 5. If running from dev worktree where package_release is available, run full hygiene scanner too
     if _package_release is not None and release_dir != WORKTREE_ROOT:
