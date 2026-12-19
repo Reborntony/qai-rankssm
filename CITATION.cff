@@ -3,10 +3,43 @@ message: "If you use qAi-RankSSM code, evaluation protocol, or aggregate benchma
 title: "qAi-RankSSM: Objective Alignment and Causal Cross-Sectional State-Space Ranking for Equity Return Prediction"
 type: software
 license: Apache-2.0
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-12-19"
+doi: "10.5281/zenodo.25412665"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25412664"
+    description: "Zenodo Software Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25412665"
+    description: "Zenodo Software Release v0.1.1 DOI"
+  - type: doi
+    value: "10.5281/zenodo.25411978"
+    description: "Zenodo Preprint Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25411979"
+    description: "Zenodo Preprint v0.1.0 DOI"
 repository-code: "https://github.com/Reborntony/qai-rankssm"
 url: "https://github.com/Reborntony/qai-rankssm"
+preferred-citation:
+  type: generic
+  title: "qAi-RankSSM: Objective Alignment and Causal Cross-Sectional State-Space Ranking for Equity Return Prediction"
+  authors:
+    - family-names: "Hu"
+      given-names: "VeryVale"
+      affiliation: "FutuData Company, Hangzhou, China"
+      email: "veryvale@gmail.com"
+    - family-names: "Ge"
+      given-names: "Husen"
+      affiliation: "iFLYTEK, Hangzhou, China"
+      email: "2431199848@qq.com"
+    - family-names: "Wang"
+      given-names: "xiaolong"
+      affiliation: "FutuData Company, Hangzhou, China"
+      email: "wxl@outlook.com"
+  year: 2026
+  doi: "10.5281/zenodo.25411979"
+  url: "https://doi.org/10.5281/zenodo.25411979"
 authors:
   - family-names: "Hu"
     given-names: "VeryVale"

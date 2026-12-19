@@ -1,11 +1,15 @@
 # qAi-RankSSM: Objective Alignment and Causal Cross-Sectional State-Space Ranking for Equity Return Prediction
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Release: v0.1.0](https://img.shields.io/badge/Release-v0.1.0-green.svg)](CHANGELOG.md)
+[![Release: v0.1.1](https://img.shields.io/badge/Release-v0.1.1-green.svg)](https://github.com/Reborntony/qai-rankssm/releases/tag/v0.1.1)
+[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25411979.svg)](https://doi.org/10.5281/zenodo.25411979)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25412665.svg)](https://doi.org/10.5281/zenodo.25412665)
 [![Research: qAi.OS Research](https://img.shields.io/badge/Project-qAi.OS%20Research-informational.svg)](NOTICE)
 
-**Part of qAi.OS Research** — Release **`v0.1.0`**  
+**Part of qAi.OS Research** — Release **`v0.1.1`** (code archive) / **`v0.1.0`** (preprint PDF)  
 **Repository:** https://github.com/Reborntony/qai-rankssm  
+**Preprint DOI (Zenodo):** https://doi.org/10.5281/zenodo.25411979 (all versions: https://doi.org/10.5281/zenodo.25411978)  
+**Software DOI (Zenodo):** https://doi.org/10.5281/zenodo.25412665 (all versions: https://doi.org/10.5281/zenodo.25412664)  
 **Authors (equal contribution):**
 - **VeryVale Hu** (Corresponding Author) — FutuData Company, Hangzhou, China (`veryvale@gmail.com`)
 - **Ge Husen** — iFLYTEK, Hangzhou, China (`2431199848@qq.com`)
@@ -153,7 +157,8 @@ See `daily_k_forecast_v3/README.md` for full CLI flags and `daily_k_forecast_v3/
   title={qAi-RankSSM: Objective Alignment and Causal Cross-Sectional State-Space Ranking for Equity Return Prediction},
   author={Hu, VeryVale and Ge, Husen and Wang, xiaolong},
   year={2026},
-  url={https://github.com/Reborntony/qai-rankssm},
-  note={arXiv preprint; qAi.OS Research (FutuData Company and iFLYTEK, Hangzhou, China). Release v0.1.0. Equal contributions.}
+  doi={10.5281/zenodo.25411979},
+  url={https://doi.org/10.5281/zenodo.25411979},
+  note={Zenodo Preprint v0.1.0 (concept DOI: 10.5281/zenodo.25411978); Software archive v0.1.1 (DOI: 10.5281/zenodo.25412665, concept DOI: 10.5281/zenodo.25412664). qAi.OS Research (FutuData Company and iFLYTEK, Hangzhou, China). Equal contributions.}
 }
 ```
