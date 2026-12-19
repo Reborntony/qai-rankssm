@@ -544,7 +544,7 @@ def build_tab5_panel96(df_v32: pd.DataFrame, df_c: pd.DataFrame) -> tuple[str, d
     lines = [
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{Objective alignment and small-universe cross-sectional ablation on \\texttt{panel\\_96\\_v2} (\\texttt{fold\\_2026}, 15,704 as-of-$t$ rows, 173 dates). Replacing generative token-CE LoRA (0.0215) with our pairwise ranking objective rescues Kronos to 0.0733 (+0.0518, $p_{\\text{Holm}}=0.0442$). On this small 96-stock universe, \\texttt{v32\\_cs\\_context} leads all learned models (0.0765), whereas within-date attention (\\texttt{v32\\_cs\\_attn}, 0.0708) requires broader cross-sections (512--1,500 stocks) to outperform C1.}",
+        "\\caption{Objective alignment and small-universe cross-sectional ablation on \\texttt{panel\\_96\\_v2} (\\texttt{fold\\_2026}, 15,704 as-of-$t$ rows, 173 dates). Replacing generative token-CE LoRA (0.0215) with our pairwise ranking objective rescues Kronos to 0.0733 (+0.0518, $p_{\\text{Holm}}=0.0442$). On this small 96-stock universe, \\texttt{qAi-RankSSM-Ctx} (C1) leads all learned models (0.0765), whereas within-date attention (\\texttt{qAi-RankSSM-CS}, C2, 0.0708) requires broader cross-sections (512--1,500 stocks) to outperform C1.}",
         "\\label{tab:panel96_objective}",
         "\\setlength{\\tabcolsep}{4.0pt}",
         "\\footnotesize",
@@ -593,7 +593,7 @@ def build_tab6_fusion_and_seeds(manifest: dict[str, Any], df_seeds: pd.DataFrame
     lines = [
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{Diagnostics: \\textbf{Left}: Separately labeled cross-family orthogonal fusion diagnostic (\\texttt{v32\\_lgbm\\_orthogonal\\_fusion}, blending daily rank-standardized \\texttt{qAi-RankSSM-CS} [\\texttt{v32\\_cs\\_attn}] and \\texttt{lgbm\\_selected} with weight $w \\in \\{0.0, 0.2, 0.3, \\dots, 0.8, 1.0\\}$ locked strictly on validation). On 4 of 6 universe-folds, validation selects $w=1.0$ (100\\% RankSSM-CS). \\textbf{Right}: Per-seed (7, 19, 37) test H5 close RankIC spread on \\texttt{panel\\_512\\_fixed}.}",
+        "\\caption{Diagnostics: \\textbf{Left}: Separately labeled cross-family orthogonal fusion diagnostic (blending daily rank-standardized \\texttt{qAi-RankSSM-CS} [C2] and \\texttt{LightGBM-Selected} with weight $w \\in \\{0.0, 0.2, 0.3, \\dots, 0.8, 1.0\\}$ locked strictly on validation). On 4 of 6 universe-folds, validation selects $w=1.0$ (100\\% RankSSM-CS). \\textbf{Right}: Per-seed (7, 19, 37) test H5 close RankIC spread on \\texttt{panel\\_512\\_fixed}.}",
         "\\label{tab:fusion_and_seeds}",
         "\\setlength{\\tabcolsep}{4.0pt}",
         "\\scriptsize",
