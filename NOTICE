@@ -1,0 +1,21 @@
+qAi-RankSSM (qAi.OS Research)
+Objective Alignment and Causal Cross-Sectional State-Space Ranking for Equity Return Prediction
+Copyright 2026 VeryVale Hu, Ge Husen, and Wang xiaolong
+
+This product includes open-research software developed by:
+- VeryVale Hu (FutuData Company, Hangzhou, China; corresponding author: veryvale@gmail.com)
+- Ge Husen (iFLYTEK, Hangzhou, China; 2431199848@qq.com)
+- Wang xiaolong (FutuData Company, Hangzhou, China; wxl@outlook.com)
+All authors contributed equally. No specific funding; no competing interests.
+
+Open-Research vs Private-Execution Firewall Notice:
+This repository belongs strictly to qAi.OS Research (offline forecasting & statistical
+ranking methodology). It redistributes source code, anti-leakage / Reverse-RED unit tests,
+synthetic data generators, public-data schema converters, aggregate benchmark tables,
+figures, and arXiv preprint files ONLY. It does NOT redistribute proprietary raw market
+data, per-security prediction dumps, trained model weights, or any live broker/execution
+or capital-management code.
+
+Third-Party Interoperability:
+Optional adapter modules interoperate with upstream Kronos (Shi et al., AAAI 2026; MIT License,
+Copyright (c) 2025 ShiYu) when users supply official checkpoints locally via environment variables.

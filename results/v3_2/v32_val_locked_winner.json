@@ -1,0 +1,33 @@
+{
+  "selection_basis": "panel_512_fixed_3fold_mean_validation_h5_close_rank_ic",
+  "zero_test_peeking": true,
+  "folds_evaluated": [
+    "fold_2024",
+    "fold_2025",
+    "fold_2026"
+  ],
+  "arm_val_rank_ic_per_fold": {
+    "v32_cs_context": {
+      "fold_2024": 0.13362145905529693,
+      "fold_2025": 0.12236631073289216,
+      "fold_2026": 0.09654129790347139
+    },
+    "v32_cs_attn": {
+      "fold_2024": 0.1303673526686435,
+      "fold_2025": 0.12230851173051364,
+      "fold_2026": 0.10033561962175172
+    },
+    "v32_full": {
+      "fold_2024": 0.13253204407512795,
+      "fold_2025": 0.12017959978612813,
+      "fold_2026": 0.09772322999063726
+    }
+  },
+  "arm_val_rank_ic_mean": {
+    "v32_cs_context": 0.1175096892305535,
+    "v32_cs_attn": 0.11767049467363629,
+    "v32_full": 0.11681162461729779
+  },
+  "locked_v32_winner": "v32_cs_attn",
+  "locked_winner_mean_val_rank_ic": 0.11767049467363629
+}

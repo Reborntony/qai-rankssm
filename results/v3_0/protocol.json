@@ -1,0 +1,265 @@
+{
+  "protocol_sha256": "192537946f80ea31dda5a289e190afd096d5972cc13f25ab7df9c16917af5397",
+  "protocol_version": "xtai_fm_v3_0_v3_1_frozen_v1",
+  "study_nature": "EXPLORATORY_HISTORICAL_RESEARCH_ONLY",
+  "prospective_holdout_policy": "All dates <= 2026-09-24 (including 2026 jan_sep) have been inspected and are exploratory only. Dates > 2026-09-24 (including 2026-09-25..2026-10-16, through_20261119, and through_20261217) are strictly excluded from this round and NOT activated as an unapproved holdout.",
+  "forecast_origin_time": {
+    "clock": "Post-close of trading session t, after daily OHLCVA/1min consolidation (<= 15:30 Asia/Shanghai), strictly before open of session t+1.",
+    "forbidden_inputs": [
+      "any session > t price/volume/amount/minute/auction/limit/sector data"
+    ],
+    "calendar_definition": "Unified SSE/SZSE exchange session calendar; t+h is the h-th subsequent exchange session, NOT stock's h-th bar."
+  },
+  "target_definitions": {
+    "horizon": 5,
+    "primary_target": "h5_actual_close_log_relative = log(C[t+5] / C[t])",
+    "secondary_open_target": "from_next_open = log(C[t+5] / O[t+1]) = h5_actual_close_log_relative - h1_actual_open_log_relative",
+    "intermediate_targets": "h1..h4 cumulative close log-returns log(C[t+h] / C[t])",
+    "ohlc_targets": "h{1..5}_actual_{open,high,low,close}_log_relative",
+    "consecutive_session_requirement": "Target at horizon h is valid iff sessions t, t+1, ..., t+h are consecutive valid exchange sessions for that stock (no halts)."
+  },
+  "metrics": {
+    "primary_metric": {
+      "name": "daily_equal_weight_spearman_rank_ic_h5_close",
+      "score_column": "score_primary",
+      "score_rule": "T->T+5 close return head (or base_oof + neural_residual for R2/R3); NEVER post-hoc swapped to direction head.",
+      "ties": "average_rank",
+      "flat_returns": "included in ranking; reported separately for classification",
+      "min_stocks_per_day": 30,
+      "constant_score_day_rule": "Explicitly counted and excluded from daily RankIC mean; NEVER yields fake IC or zero-filled NaN."
+    },
+    "secondary_metrics": [
+      "from_next_open_rank_ic_same_fixed_score",
+      "h1_to_h4_cumulative_close_rank_ic",
+      "h5_direction_prob_rank_ic",
+      "nonflat_balanced_accuracy_and_flat_count",
+      "close_mae_pp_and_rmse_pp",
+      "ohlc_path_mae_pp_and_per_window_ohlc_path_rank_ic",
+      "close_interval_80_coverage_and_width_pp_genuine_quantiles_only",
+      "monthly_yearly_per_fold_per_seed_breakdowns",
+      "daily_partial_rank_corr_controlling_reversal20_and_lowvol20"
+    ],
+    "coverage_accounting": [
+      "as_of_t_eligible_rows (strictly <= t admission, no future tradability filter)",
+      "label_evaluable_rows (subset with valid consecutive t+1..t+5 labels)",
+      "common_key_intersection_rows (exact matched keys across compared models)",
+      "missing_prediction_rows, missing_label_rows, constant_score_days, days_below_min_stocks_30"
+    ]
+  },
+  "tracks": {
+    "A_ohlcva": {
+      "description": "Same-source daily OHLCV + amount only (strictly causal derived features, max lookback <= 60 bars for daily indicators / 32-bar window; Kronos validation may test 32 vs 120 raw OHLCVA bars on matched valid keys).",
+      "models": [
+        "prev_close_flat (error baseline only, no valid RankIC)",
+        "reversal1",
+        "reversal5",
+        "reversal20",
+        "lowvol20",
+        "ridge_daily",
+        "lightgbm_daily",
+        "v3_ssm_b0_filtered (panel_96 control)",
+        "v3_ssm_b1_daily (V3.0 coverage-restored)",
+        "v3_r0_daily_datebatch",
+        "v3_r0_daily_random_sampler_control",
+        "v3_r1_rank",
+        "v3_r2_resid",
+        "v3_r3_rank_resid",
+        "kronos_base_zeroshot_32d_5s",
+        "kronos_base_zeroshot_val_selected",
+        "kronos_base_supervised_adapted (if feasible; else audited gap report)"
+      ]
+    },
+    "B_extra": {
+      "description": "Daily OHLCVA + aligned intraday minute/weekly features (panel_96 only where verified minute sidecar exists; NEVER copied to other stocks).",
+      "models": [
+        "v2_ssm_multifrequency_frozen",
+        "v3_ssm_b2_minute_missing_tolerant",
+        "v3_ssm_b3_minute_mask_only"
+      ]
+    }
+  },
+  "universes": {
+    "panel_96_v2": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\mf_panel_96.parquet",
+      "sha256": "2fea9ddb31fcedb417a4901693ce5a0b1436084b76997d30d066884570e3a63d",
+      "minute_features_path": "local_data\\tmp\\daily_k_forecast_v2\\mf_features_96.parquet",
+      "minute_features_sha256": "7bdbf8cdebb4b7a5deb5fd9dc075ade0cb6a9df583c32c48125d9e600e201412",
+      "as_of_definition": "96 stocks sampled as of 2023-12-29 (seed 83)",
+      "applicable_folds": [
+        "fold_2026"
+      ],
+      "role": "Controlled V3.0 P1 coverage-restoration & minute ablation (B0/B1/B2/B3) and P0 anchor reconciliation.",
+      "fold_2024_2025_exclusion_reason": "Starts 2023-01-03 and membership selected as of 2023-12-29; cannot serve as an as-of universe for 2024 or long-history 2025 folds."
+    },
+    "panel_512_fixed": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\history_2016_20261016_512_sample.parquet",
+      "sha256": "1b07cb84b3efaedf9589f89d82c83e81e2ea0dd633b7c6ab0e58e15ae4256d51",
+      "as_of_definition": "512 stocks sampled as of 2019-12-31 (seed 83), retaining post-2019 delistings/attrition",
+      "applicable_folds": [
+        "fold_2024",
+        "fold_2025",
+        "fold_2026"
+      ],
+      "role": "Primary reproducible 3-fold expanding-window benchmark for V3.0 P1/P2 baselines, Kronos comparison, and V3.1 R0-R3 2x2 ablation."
+    },
+    "expanded_daily_asof": {
+      "path": "local_data\\tmp\\daily_prepared_full_20261016_adjusted_consistent.parquet",
+      "sha256": "eda66357a6442bdebc9d5537719faaa444efb8de76aad082de0290118ba20843",
+      "as_of_definition": "All valid A-share stocks (prefixes 00/30/60/68) strictly observable on or before session t (no future survival filter; truncated at 2026-09-24).",
+      "applicable_folds": [
+        "fold_2024",
+        "fold_2025",
+        "fold_2026"
+      ],
+      "role": "Large-scale daily coverage validation across 2024/2025/2026 folds (Track A daily only; never mixes 96-stock minute sidecar)."
+    }
+  },
+  "folds": [
+    {
+      "fold_id": "fold_2024",
+      "test_year": 2024,
+      "train_end": 20230630,
+      "valid_end": 20231231,
+      "test_end": 20241231,
+      "train_end_str": "2023-06-30",
+      "valid_end_str": "2023-12-31",
+      "test_end_str": "2024-12-31",
+      "validation_min_months": 6,
+      "kronos_pretraining_overlap_flag": "HIGH_LIKELIHOOD_PRETRAINING_OVERLAP",
+      "exploratory_only": true
+    },
+    {
+      "fold_id": "fold_2025",
+      "test_year": 2025,
+      "train_end": 20240630,
+      "valid_end": 20241231,
+      "test_end": 20251231,
+      "train_end_str": "2024-06-30",
+      "valid_end_str": "2024-12-31",
+      "test_end_str": "2025-12-31",
+      "validation_min_months": 6,
+      "kronos_pretraining_overlap_flag": "UNVERIFIED_POSSIBLE_OVERLAP",
+      "exploratory_only": true
+    },
+    {
+      "fold_id": "fold_2026",
+      "test_year": 2026,
+      "train_end": 20250630,
+      "valid_end": 20251231,
+      "test_end": 20260924,
+      "train_end_str": "2025-06-30",
+      "valid_end_str": "2025-12-31",
+      "test_end_str": "2026-09-24",
+      "validation_min_months": 6,
+      "kronos_pretraining_overlap_flag": "POST_PAPER_LIKELY_BUT_UNVERIFIED_OFFLINE_AND_EXPLORATORY_INSPECTED",
+      "exploratory_only": true
+    }
+  ],
+  "seeds_and_ensemble": {
+    "train_seeds": [
+      7,
+      19,
+      37
+    ],
+    "primary_score_aggregation": "Equal-weight arithmetic mean of per-seed score_primary across seeds [7, 19, 37], with all individual seeds reported separately.",
+    "post_hoc_best_seed_forbidden_as_primary": true
+  },
+  "training_budgets_and_selection": {
+    "lookback_default": 32,
+    "ssm_width": 32,
+    "b0_vs_b1_budget_accounting": "Report BOTH equal-epochs (4 epochs, matching V2) AND equal-update-steps so extra optimizer steps are separated from sample-coverage gains.",
+    "r0_to_r3_controlled_invariants": [
+      "Locked V3.0 daily SSM backbone (width=32, causal conv dilations 1/2/4, GatedStateSpaceScan)",
+      "Unified DateBatchSampler (strictly per trading date) across R0/R1/R2/R3, plus R0_random_sampler control",
+      "Unified OOF warmup exclusion across R0/R1/R2/R3",
+      "Identical seeds [7, 19, 37], epochs, optimizer (AdamW), and validation-only checkpoint selection"
+    ],
+    "oof_residual_rule": {
+      "base_features": "Strictly <= t causal factors (reversal 1/5/20, momentum, volatility, volume/amount activity)",
+      "oof_boundary": "For every OOF training block starting at date d_start, base Ridge fits ONLY on earlier rows with label_end_date < d_start.",
+      "valid_base_fit_boundary": "label_end_date <= train_end",
+      "test_base_fit_boundary": "label_end_date <= valid_end (or train_end, explicitly audited in split_audit.json; strictly pre-test)",
+      "target_and_unscaling": "y_resid = y_true - y_base_oof; inference full_pred = y_base + pred_resid; direction target ALWAYS full y_true > 0; quantiles restored to full return space."
+    },
+    "validation_only_selection": {
+      "ridge": "Select alpha strictly on validation H5 close RankIC (fallback: validation MSE).",
+      "lightgbm": "Early stopping & model variant selection strictly on validation fold.",
+      "neural_ssm": "Best-epoch checkpoint selected strictly on validation fold.",
+      "kronos_base": "Compare (lookback in {32, 120}) x (samples in {5, 30}) on identical common validation keys; lock winner before evaluating test."
+    }
+  },
+  "statistical_inference": {
+    "paired_bootstrap": {
+      "unit": "Complete daily cross-section differences on common keys",
+      "method": "Contiguous moving date-block percentile bootstrap",
+      "primary_block_days": 10,
+      "sensitivity_block_days": [
+        5,
+        20
+      ],
+      "draws": 5000,
+      "seed": 739,
+      "per_fold_strict": "Computed strictly within each fold; NEVER concatenate non-contiguous years into a single block stream."
+    },
+    "primary_confirmatory_contrasts": {
+      "v3_0_p1": [
+        "B1 - B0",
+        "B2 - B1",
+        "B2 - B3"
+      ],
+      "v3_1_primary": "R3 - R0",
+      "v3_1_secondary_family_holm_bonferroni": [
+        "R1 - R0",
+        "R2 - R0",
+        "R3 - base_oof_ridge",
+        "R3 - reversal20",
+        "R3 - best_val_tabular",
+        "R3 - best_val_kronos_base"
+      ],
+      "multiple_testing_correction": "Holm-Bonferroni (family-wise alpha = 0.05) for pre-registered secondary contrast family."
+    }
+  },
+  "stopping_conditions": [
+    "Halt before training if P0 frozen reproduction deviates by > 0.0001 on any anchor cell.",
+    "Halt before final sign-off if any anti-leakage test (including Reverse-RED negative controls) fails.",
+    "Stop after V3.0 + V3.1 + V3.2 availability report in isolated worktree; await independent review.",
+    "Never activate post-2026-09-24 holdout, never push/merge/deploy, never write to local_data."
+  ],
+  "workspace_integrity_baseline": {
+    "expected_base_commit": "dca721cd575dce145a6165eefd05f0dbfdd564d5",
+    "expected_branch": "codex/xtai-fm-v3-research",
+    "tmp_gitignore_check": {
+      "worktree_root": "local_workspace",
+      "probe_path": "tmp/daily_k_forecast_v3/_gitignore_probe.parquet",
+      "gitignored": true,
+      "rule": ".gitignore:5:**/tmp/\ttmp/daily_k_forecast_v3/_gitignore_probe.parquet",
+      "stderr": ""
+    },
+    "env": {
+      "timestamp_utc": "2026-12-18T02:55:47.834644+00:00",
+      "python_version": "3.10.19",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "cpu_count": 32,
+      "packages": {
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pyarrow": "25.0.1",
+        "scipy": "1.15.3",
+        "scikit-learn": "1.7.2",
+        "lightgbm": "4.6.0",
+        "torch": "2.5.1+cu121",
+        "safetensors": "0.7.0",
+        "TA-Lib": "0.6.8",
+        "pytest": "9.1.1"
+      },
+      "cuda": {
+        "available": true,
+        "torch_cuda_version": "12.1",
+        "device_count": 1,
+        "device_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "total_vram_mb": 8187.5,
+        "free_vram_mb": 7056.0
+      }
+    }
+  }
+}

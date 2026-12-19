@@ -1,0 +1,1005 @@
+{
+  "audit_scope": "XTAI-FM V3.0 comprehensive read-only data & upstream artifact audit",
+  "panel_96_and_multifrequency": {
+    "mf_panel_96": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\mf_panel_96.parquet",
+      "sha256": "2fea9ddb31fcedb417a4901693ce5a0b1436084b76997d30d066884570e3a63d",
+      "size_bytes": 3821592,
+      "metadata_json": {
+        "path": "local_data\\tmp\\daily_prepared_full_20261016_adjusted_consistent.parquet",
+        "archive_rows": 11476632,
+        "panel_rows": 84547,
+        "stocks": 96,
+        "session_count": 905,
+        "date_first": "20230103",
+        "date_last": "20260924",
+        "missing_price_scale": 0,
+        "invalid_volume_or_amount": 0,
+        "seed": 83,
+        "universe_as_of": "20231229"
+      },
+      "rows": 84547,
+      "columns": [
+        "stock_code",
+        "stock_date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "physical_volume",
+        "amount",
+        "price_comparable",
+        "trading_valid"
+      ],
+      "stocks": 96,
+      "board_distribution": {
+        "SH_main_60": 34,
+        "SH_STAR_68": 7,
+        "SZ_main_00": 21,
+        "SZ_ChiNext_30": 34,
+        "BJ_or_other": 0
+      },
+      "date_first": 20230103,
+      "date_last": 20260924,
+      "calendar_sessions": 905,
+      "calendar_weekday_counts": {
+        "0": 178,
+        "1": 184,
+        "2": 183,
+        "3": 183,
+        "4": 177
+      },
+      "weekend_sessions": 0,
+      "timezone_semantics": "Exchange session date YYYYMMDD (Asia/Shanghai SSE/SZSE); no intraday clock in daily panel.",
+      "duplicate_keys": 0,
+      "missing_counts_by_column": {
+        "stock_code": 0,
+        "stock_date": 0,
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "physical_volume": 0,
+        "amount": 0,
+        "price_comparable": 0,
+        "trading_valid": 0
+      },
+      "price_comparable_true_count": 84547,
+      "trading_valid_true_count": 84547,
+      "ohlc_and_unit_check_adjusted": {
+        "rows": 84547,
+        "non_finite_price_rows": 0,
+        "non_positive_price_rows": 0,
+        "high_violation_rows": 0,
+        "low_violation_rows": 0,
+        "zero_or_neg_volume_rows": 0,
+        "zero_or_neg_amount_rows": 0,
+        "vwap_unit_check": {
+          "ref_basis": "adjusted_close",
+          "quantiles_01_05_50_95_99": [
+            0.972626561600373,
+            0.9893934699018084,
+            1.0216851870401573,
+            1.5220511393096146,
+            2.274500548585128
+          ],
+          "inferred_volume_unit": "shares (amount in CNY, volume in shares)"
+        }
+      },
+      "ohlc_and_unit_check_via_raw_close": {
+        "rows": 84547,
+        "non_finite_price_rows": 0,
+        "non_positive_price_rows": 0,
+        "high_violation_rows": 0,
+        "low_violation_rows": 0,
+        "zero_or_neg_volume_rows": 0,
+        "zero_or_neg_amount_rows": 0,
+        "vwap_unit_check": {
+          "ref_basis": "raw_close",
+          "quantiles_01_05_50_95_99": [
+            0.9638186147181645,
+            0.9823423594020473,
+            1.0003404598723409,
+            1.0189186239405519,
+            1.0351931442324125
+          ],
+          "inferred_volume_unit": "shares (amount in CNY, volume in shares)"
+        }
+      },
+      "halts_and_continuity": {
+        "total_halt_gap_events": 42,
+        "total_missing_stock_sessions_inside_span": 175,
+        "stocks_with_at_least_one_halt": 26,
+        "max_halt_sessions": 32,
+        "median_halt_sessions": 2.0,
+        "p95_halt_sessions": 10.0
+      },
+      "listing_and_attrition": {
+        "stocks_starting_after_first_date": 6,
+        "stocks_ending_before_last_date": 4,
+        "stocks_present_in_2026": 93,
+        "stocks_in_p0_frozen_test": 80,
+        "absent_16_stocks_from_p0_test": {
+          "002280": {
+            "first_date": 20230103,
+            "last_date": 20240626,
+            "total_daily_rows": 356,
+            "rows_in_2026": 0,
+            "intraday_ok_rows_in_2026": 0
+          },
+          "300029": {
+            "first_date": 20230103,
+            "last_date": 20260709,
+            "total_daily_rows": 817,
+            "rows_in_2026": 91,
+            "intraday_ok_rows_in_2026": 0
+          },
+          "300218": {
+            "first_date": 20230103,
+            "last_date": 20260924,
+            "total_daily_rows": 905,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 40
+          },
+          "300517": {
+            "first_date": 20230103,
+            "last_date": 20260924,
+            "total_daily_rows": 905,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 81
+          },
+          "300877": {
+            "first_date": 20230103,
+            "last_date": 20260924,
+            "total_daily_rows": 905,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 53
+          },
+          "300995": {
+            "first_date": 20230103,
+            "last_date": 20260924,
+            "total_daily_rows": 905,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 52
+          },
+          "301187": {
+            "first_date": 20230103,
+            "last_date": 20260924,
+            "total_daily_rows": 905,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 37
+          },
+          "301332": {
+            "first_date": 20230518,
+            "last_date": 20260924,
+            "total_daily_rows": 817,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 15
+          },
+          "600290": {
+            "first_date": 20230103,
+            "last_date": 20231225,
+            "total_daily_rows": 234,
+            "rows_in_2026": 0,
+            "intraday_ok_rows_in_2026": 0
+          },
+          "600811": {
+            "first_date": 20230103,
+            "last_date": 20250414,
+            "total_daily_rows": 549,
+            "rows_in_2026": 0,
+            "intraday_ok_rows_in_2026": 0
+          },
+          "603073": {
+            "first_date": 20230316,
+            "last_date": 20260924,
+            "total_daily_rows": 858,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 60
+          },
+          "603617": {
+            "first_date": 20230103,
+            "last_date": 20260924,
+            "total_daily_rows": 905,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 50
+          },
+          "605180": {
+            "first_date": 20230103,
+            "last_date": 20260924,
+            "total_daily_rows": 905,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 29
+          },
+          "605266": {
+            "first_date": 20230103,
+            "last_date": 20260924,
+            "total_daily_rows": 905,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 22
+          },
+          "688289": {
+            "first_date": 20230103,
+            "last_date": 20260924,
+            "total_daily_rows": 905,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 70
+          },
+          "688350": {
+            "first_date": 20230103,
+            "last_date": 20260924,
+            "total_daily_rows": 900,
+            "rows_in_2026": 178,
+            "intraday_ok_rows_in_2026": 32
+          }
+        }
+      },
+      "adjustment_factor_audit": {
+        "matched_full_archive_rows": 84547,
+        "close_max_abs_diff_vs_full_archive": 0.0,
+        "volume_max_rel_diff_vs_full_archive": 0.0,
+        "factor_min": 1.0,
+        "factor_max": 2.7928442025326,
+        "fraction_stocks_with_last_factor_eq_1": 0.9791666666666666,
+        "stocks_with_factor_changes": 84,
+        "adjustment_convention": "QFQ (forward-adjusted as of 2026-10-16 archive snapshot): raw_price = adjusted_price * factor; factor converges toward 1.0 at the latest archive date.",
+        "timing_caveat": "Backward-rescaled QFQ prices encode future corporate-action scale factors in price LEVELS, though continuous daily log-returns log(C[t]/C[t-1]) and ex-date total returns are scale-invariant. All V3 features use log-returns / scale-invariant ratios, never raw adjusted price levels."
+      }
+    },
+    "mf_features_96": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\mf_features_96.parquet",
+      "sha256": "7bdbf8cdebb4b7a5deb5fd9dc075ade0cb6a9df583c32c48125d9e600e201412",
+      "size_bytes": 38162864,
+      "metadata_json": {
+        "contract": "daily_multifrequency_v1",
+        "daily_rows": 84547,
+        "stocks": 96,
+        "minute_start": "20240101",
+        "minute_sources": "local_intraday\\1min",
+        "minute_audit_by_year": {
+          "2024": {
+            "ohlc_mismatch": 2766,
+            "outside_session": 3232,
+            "ok_divide_volume_by_100": 1349,
+            "missing_minute": 8655,
+            "ok_divide_volume_by_1": 6255,
+            "missing_file": 357,
+            "amount_mismatch": 1,
+            "duplicate_minute": 235
+          },
+          "2025": {
+            "ok_divide_volume_by_1": 15285,
+            "missing_minute": 7318
+          },
+          "2026": {
+            "ok_divide_volume_by_1": 12324,
+            "missing_minute": 4087,
+            "missing_file": 28
+          }
+        }
+      },
+      "rows": 84547,
+      "columns_count": 193,
+      "duplicate_keys": 0,
+      "contract_values": [
+        "daily_multifrequency_v1"
+      ],
+      "coverage_by_year": {
+        "2023": {
+          "rows": 22655,
+          "stocks": 96,
+          "15m_all_finite_rows": 0,
+          "15m_all_finite_rate": 0.0,
+          "30m_all_finite_rows": 0,
+          "30m_all_finite_rate": 0.0,
+          "60m_all_finite_rows": 0,
+          "60m_all_finite_rate": 0.0,
+          "120m_all_finite_rows": 0,
+          "120m_all_finite_rate": 0.0,
+          "week_all_finite_rows": 16993,
+          "week_all_finite_rate": 0.7500772456411389
+        },
+        "2024": {
+          "rows": 22850,
+          "stocks": 95,
+          "15m_all_finite_rows": 7604,
+          "15m_all_finite_rate": 0.3327789934354486,
+          "30m_all_finite_rows": 7604,
+          "30m_all_finite_rate": 0.3327789934354486,
+          "60m_all_finite_rows": 7604,
+          "60m_all_finite_rate": 0.3327789934354486,
+          "120m_all_finite_rows": 7604,
+          "120m_all_finite_rate": 0.3327789934354486,
+          "week_all_finite_rows": 20950,
+          "week_all_finite_rate": 0.9168490153172867
+        },
+        "2025": {
+          "rows": 22603,
+          "stocks": 94,
+          "15m_all_finite_rows": 15285,
+          "15m_all_finite_rate": 0.6762376675662523,
+          "30m_all_finite_rows": 15285,
+          "30m_all_finite_rate": 0.6762376675662523,
+          "60m_all_finite_rows": 15285,
+          "60m_all_finite_rate": 0.6762376675662523,
+          "120m_all_finite_rows": 15285,
+          "120m_all_finite_rate": 0.6762376675662523,
+          "week_all_finite_rows": 22525,
+          "week_all_finite_rate": 0.9965491306463744
+        },
+        "2026": {
+          "rows": 16439,
+          "stocks": 93,
+          "15m_all_finite_rows": 12324,
+          "15m_all_finite_rate": 0.7496806375083642,
+          "30m_all_finite_rows": 12324,
+          "30m_all_finite_rate": 0.7496806375083642,
+          "60m_all_finite_rows": 12324,
+          "60m_all_finite_rate": 0.7496806375083642,
+          "120m_all_finite_rows": 12324,
+          "120m_all_finite_rate": 0.7496806375083642,
+          "week_all_finite_rows": 14618,
+          "week_all_finite_rate": 0.8892268386154876
+        }
+      }
+    },
+    "raw_1min_reconciliation": {
+      "sampled_2024_2026_reconciliation": {
+        "2024": {
+          "sampled_stock_days": 40,
+          "status_counts": {
+            "duplicate_minute": 2,
+            "ok": 8,
+            "ohlc_mismatch": 5,
+            "outside_session": 7,
+            "missing_minute": 18
+          },
+          "row_count_distribution": {
+            "183": 1,
+            "213": 1,
+            "217": 1,
+            "218": 1,
+            "220": 1,
+            "222": 2,
+            "229": 1,
+            "231": 1,
+            "233": 1,
+            "234": 1,
+            "235": 1,
+            "236": 2,
+            "237": 2,
+            "238": 3,
+            "239": 1,
+            "240": 7,
+            "241": 8,
+            "242": 1,
+            "243": 4
+          },
+          "tz_plus08_valid_count": 40,
+          "has_0930_call_auction_bar_count": 38,
+          "has_1458_or_1459_closing_bar_count": 40,
+          "has_lunch_1131_1259_bar_count": 4,
+          "ok_volume_scale_counts": {
+            "divide_by_1": 7,
+            "divide_by_100": 1
+          },
+          "ok_max_ohlc_abs_err_cny": 0.01,
+          "ok_max_amount_rel_err": 0.000588
+        },
+        "2025": {
+          "sampled_stock_days": 40,
+          "status_counts": {
+            "ok": 30,
+            "missing_minute": 10
+          },
+          "row_count_distribution": {
+            "193": 1,
+            "209": 1,
+            "232": 1,
+            "234": 1,
+            "235": 1,
+            "236": 1,
+            "237": 3,
+            "238": 9,
+            "239": 22
+          },
+          "tz_plus08_valid_count": 40,
+          "has_0930_call_auction_bar_count": 0,
+          "has_1458_or_1459_closing_bar_count": 23,
+          "has_lunch_1131_1259_bar_count": 0,
+          "ok_volume_scale_counts": {
+            "divide_by_1": 30
+          },
+          "ok_max_ohlc_abs_err_cny": 0.0,
+          "ok_max_amount_rel_err": 0.0
+        },
+        "2026": {
+          "sampled_stock_days": 40,
+          "status_counts": {
+            "missing_minute": 8,
+            "ok": 32
+          },
+          "row_count_distribution": {
+            "150": 1,
+            "217": 1,
+            "228": 2,
+            "229": 1,
+            "237": 3,
+            "238": 7,
+            "239": 25
+          },
+          "tz_plus08_valid_count": 40,
+          "has_0930_call_auction_bar_count": 0,
+          "has_1458_or_1459_closing_bar_count": 25,
+          "has_lunch_1131_1259_bar_count": 0,
+          "ok_volume_scale_counts": {
+            "divide_by_1": 32
+          },
+          "ok_max_ohlc_abs_err_cny": 0.0,
+          "ok_max_amount_rel_err": 0.0
+        }
+      },
+      "legacy_2016_2023_archive": {
+        "2016": {
+          "path": "local_intraday\\1min\\2016\\2016年",
+          "stock_csv_count": 3038,
+          "sample_file": "SH.600000.csv",
+          "sample_head": [
+            ",日期,代码,开盘价,最高价,最低价,收盘价,成交量（手）,成交额（元）",
+            "0,2016-01-04 09:31,SH.600000,18.28,18.28,18.2,18.21,4342,7922065",
+            "1,2016-01-04 09:32,SH.600000,18.21,18.22,18.18,18.19,2328,4237809"
+          ]
+        },
+        "2017": {
+          "path": "local_intraday\\1min\\2017\\2017年",
+          "stock_csv_count": 3475,
+          "sample_file": "SH.600000.csv",
+          "sample_head": [
+            ",日期,代码,开盘价,最高价,最低价,收盘价,成交量（手）,成交额（元）",
+            "0,2017-01-03 09:31,SH.600000,16.21,16.24,16.21,16.22,1239,2009932",
+            "1,2017-01-03 09:32,SH.600000,16.22,16.23,16.22,16.23,946,1535095"
+          ]
+        },
+        "2018": {
+          "path": "local_intraday\\1min\\2018\\2018年",
+          "stock_csv_count": 3575,
+          "sample_file": "SH.600000.csv",
+          "sample_head": [
+            ",日期,代码,开盘价,最高价,最低价,收盘价,成交量（手）,成交额（元）",
+            "0,2018-01-02 09:31,SH.600000,12.61,12.65,12.61,12.65,5429,6849822",
+            "1,2018-01-02 09:32,SH.600000,12.65,12.65,12.61,12.63,3291,4152895"
+          ]
+        },
+        "2019": {
+          "path": "local_intraday\\1min\\2019\\2019年",
+          "stock_csv_count": 3771,
+          "sample_file": "SH.600000.csv",
+          "sample_head": [
+            ",日期,代码,开盘价,最高价,最低价,收盘价,成交量（手）,成交额（元）",
+            "0,2019-01-02 09:31,SH.600000,9.74,9.79,9.74,9.76,4174,4072450",
+            "1,2019-01-02 09:32,SH.600000,9.77,9.78,9.76,9.76,1494,1459340"
+          ]
+        },
+        "2020": {
+          "path": "local_intraday\\1min\\2020\\2020年",
+          "stock_csv_count": 4156,
+          "sample_file": "SH.600000.csv",
+          "sample_head": [
+            ",日期,代码,开盘价,最高价,最低价,收盘价,成交量（手）,成交额（元）",
+            "0,2020-01-02 09:31,SH.600000,12.47,12.52,12.47,12.51,29047,36272823",
+            "1,2020-01-02 09:32,SH.600000,12.51,12.51,12.48,12.49,8757,10941377"
+          ]
+        },
+        "2021": {
+          "path": "local_intraday\\1min\\2021\\2021年",
+          "stock_csv_count": 4618,
+          "sample_file": "SH.600000.csv",
+          "sample_head": [
+            ",日期,代码,开盘价,最高价,最低价,收盘价,成交量（手）,成交额（元）",
+            "0,2021-01-04 09:31,SH.600000,9.64,9.64,9.61,9.63,21754,20936792",
+            "1,2021-01-04 09:32,SH.600000,9.63,9.63,9.6,9.6,8666,8332111"
+          ]
+        },
+        "2022": {
+          "path": "local_intraday\\1min\\2022\\2022年",
+          "stock_csv_count": 4946,
+          "sample_file": "SH.600000.csv",
+          "sample_head": [
+            ",日期,代码,开盘价,最高价,最低价,收盘价,成交量（手）,成交额（元）",
+            "0,2022-01-04 09:31,SH.600000,8.54,8.55,8.54,8.54,3773,3224015",
+            "1,2022-01-04 09:32,SH.600000,8.55,8.55,8.54,8.55,1851,1581787"
+          ]
+        },
+        "2023": {
+          "path": "local_intraday\\1min\\2023\\2023年",
+          "stock_csv_count": 5141,
+          "sample_file": "SH.600000.csv",
+          "sample_head": [
+            ",日期,代码,开盘价,最高价,最低价,收盘价,成交量（手）,成交额（元）",
+            "0,2023-01-03 09:31,SH.600000,7.27,7.28,7.22,7.23,10000,7254668",
+            "1,2023-01-03 09:32,SH.600000,7.23,7.24,7.22,7.24,2762,1997536"
+          ]
+        }
+      }
+    }
+  },
+  "panel_512": {
+    "path": "local_data\\tmp\\daily_k_forecast_v2\\history_2016_20261016_512_sample.parquet",
+    "sha256": "1b07cb84b3efaedf9589f89d82c83e81e2ea0dd633b7c6ab0e58e15ae4256d51",
+    "size_bytes": 49633669,
+    "metadata_json": {
+      "path": "local_data\\tmp\\daily_prepared_full_20261016_adjusted_consistent.parquet",
+      "archive_rows": 11476632,
+      "panel_rows": 1232345,
+      "stocks": 512,
+      "session_count": 2618,
+      "date_first": "20160104",
+      "date_last": "20261016",
+      "missing_price_scale": 0,
+      "invalid_volume_or_amount": 0,
+      "seed": 83,
+      "universe_as_of": "20191231"
+    },
+    "rows": 1232345,
+    "columns": [
+      "stock_code",
+      "stock_date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "physical_volume",
+      "amount",
+      "price_comparable",
+      "trading_valid"
+    ],
+    "stocks": 512,
+    "board_distribution": {
+      "SH_main_60": 201,
+      "SH_STAR_68": 8,
+      "SZ_main_00": 196,
+      "SZ_ChiNext_30": 107,
+      "BJ_or_other": 0
+    },
+    "date_first": 20160104,
+    "date_last": 20261016,
+    "calendar_sessions": 2618,
+    "duplicate_keys": 0,
+    "missing_counts_by_column": {
+      "stock_code": 0,
+      "stock_date": 0,
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "physical_volume": 0,
+      "amount": 0,
+      "price_comparable": 0,
+      "trading_valid": 0
+    },
+    "price_comparable_true_count": 1232345,
+    "trading_valid_true_count": 1232345,
+    "ohlc_and_unit_check": {
+      "rows": 1232345,
+      "non_finite_price_rows": 0,
+      "non_positive_price_rows": 0,
+      "high_violation_rows": 0,
+      "low_violation_rows": 0,
+      "zero_or_neg_volume_rows": 0,
+      "zero_or_neg_amount_rows": 0,
+      "vwap_unit_check": {
+        "ref_basis": "adjusted_close",
+        "quantiles_01_05_50_95_99": [
+          0.9766080439699553,
+          0.9910540119147576,
+          1.038650255975782,
+          2.118650936927187,
+          3.729014570548863
+        ],
+        "inferred_volume_unit": "shares (amount in CNY, volume in shares)"
+      }
+    },
+    "halts_and_continuity": {
+      "total_halt_gap_events": 1220,
+      "total_missing_stock_sessions_inside_span": 24808,
+      "stocks_with_at_least_one_halt": 386,
+      "max_halt_sessions": 526,
+      "median_halt_sessions": 5.0,
+      "p95_halt_sessions": 105.04999999999995
+    },
+    "survivorship_and_as_of_audit": {
+      "declared_universe_as_of": "20191231",
+      "stocks_observed_on_or_before_20191231": 512,
+      "all_512_exist_by_20191231": true,
+      "stocks_exiting_before_2024": 22,
+      "stocks_exiting_before_2026": 36,
+      "stocks_exiting_before_archive_end": 38,
+      "active_stocks_by_year": {
+        "2016": 429,
+        "2017": 480,
+        "2018": 489,
+        "2019": 509,
+        "2020": 508,
+        "2021": 505,
+        "2022": 502,
+        "2023": 497,
+        "2024": 490,
+        "2025": 483,
+        "2026": 476
+      },
+      "rows_by_year": {
+        "2016": 89966,
+        "2017": 103669,
+        "2018": 112261,
+        "2019": 120283,
+        "2020": 122602,
+        "2021": 122006,
+        "2022": 120458,
+        "2023": 118862,
+        "2024": 117298,
+        "2025": 115773,
+        "2026": 89167
+      },
+      "note": "Fixed 512-stock universe sampled as of 2019-12-31 (seed 83). Retains stocks that subsequently delisted/suspended after 2019-12-31 (reduces survivorship bias for 2020-2026), but excludes post-2019 IPOs (e.g., newer STAR/ChiNext listings)."
+    }
+  },
+  "daily_prepared_full_20261016": {
+    "path": "local_data\\tmp\\daily_prepared_full_20261016_adjusted_consistent.parquet",
+    "sha256": "eda66357a6442bdebc9d5537719faaa444efb8de76aad082de0290118ba20843",
+    "size_bytes": 472819834,
+    "rows": 11476632,
+    "columns": [
+      "stock_code",
+      "stock_date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "amount",
+      "factor"
+    ],
+    "schema_notes": "Uses column names `volume` (already in shares, matching physical_volume) and `factor` (QFQ adjustment factor); does NOT carry precomputed `price_comparable` / `trading_valid` boolean columns—callers must enforce finite positive OHLC, high>=max(O,C), low<=min(O,C), volume>0, amount>0, finite factor>0, and A-share prefixes.",
+    "stocks": 5830,
+    "a_share_prefix_rows": 11473148,
+    "non_a_share_prefix_rows": 3484,
+    "board_distribution": {
+      "SH_main_60": 1803,
+      "SH_STAR_68": 621,
+      "SZ_main_00": 1603,
+      "SZ_ChiNext_30": 1453,
+      "BJ_or_other": 350
+    },
+    "date_first": 20150105,
+    "date_last": 20261016,
+    "calendar_sessions": 2862,
+    "duplicate_keys": 0,
+    "missing_counts_by_column": {
+      "stock_code": 0,
+      "stock_date": 0,
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0,
+      "amount": 0,
+      "factor": 0
+    },
+    "ohlc_and_unit_check": {
+      "rows": 11476632,
+      "non_finite_price_rows": 0,
+      "non_positive_price_rows": 0,
+      "high_violation_rows": 0,
+      "low_violation_rows": 0,
+      "zero_or_neg_volume_rows": 0,
+      "zero_or_neg_amount_rows": 0,
+      "vwap_unit_check": {
+        "ref_basis": "raw_close",
+        "quantiles_01_05_50_95_99": [
+          0.9633428648473534,
+          0.9815493159861229,
+          1.0000426784481902,
+          1.020023176912075,
+          1.0386215134884085
+        ],
+        "inferred_volume_unit": "shares (amount in CNY, volume in shares)"
+      }
+    },
+    "factor_audit": {
+      "valid_positive_factor_rows": 11476632,
+      "invalid_factor_rows": 0,
+      "min_factor": 1.0,
+      "max_factor": 21.2471769343435,
+      "fraction_stocks_last_factor_eq_1": 0.9857632933104631,
+      "convention": "QFQ forward-adjusted as of 2026-10-16 snapshot (raw_price = close * factor)."
+    },
+    "active_stocks_by_year": {
+      "2015": 2813,
+      "2016": 3035,
+      "2017": 3467,
+      "2018": 3570,
+      "2019": 3766,
+      "2020": 4153,
+      "2021": 4618,
+      "2022": 4946,
+      "2023": 5140,
+      "2024": 5169,
+      "2025": 5211,
+      "2026": 5595
+    },
+    "rows_by_year": {
+      "2015": 570078,
+      "2016": 641967,
+      "2017": 743596,
+      "2018": 817130,
+      "2019": 884845,
+      "2020": 945719,
+      "2021": 1058620,
+      "2022": 1146021,
+      "2023": 1209226,
+      "2024": 1232960,
+      "2025": 1247491,
+      "2026": 978979
+    },
+    "as_of_eligibility_counts": {
+      "20191231": {
+        "stocks_listed_on_or_before": 3788,
+        "stocks_active_spanning_cutoff": 3759
+      },
+      "20201231": {
+        "stocks_listed_on_or_before": 4184,
+        "stocks_active_spanning_cutoff": 4137
+      },
+      "20211231": {
+        "stocks_listed_on_or_before": 4667,
+        "stocks_active_spanning_cutoff": 4601
+      },
+      "20221231": {
+        "stocks_listed_on_or_before": 5012,
+        "stocks_active_spanning_cutoff": 4904
+      },
+      "20231231": {
+        "stocks_listed_on_or_before": 5248,
+        "stocks_active_spanning_cutoff": 5092
+      },
+      "20241231": {
+        "stocks_listed_on_or_before": 5325,
+        "stocks_active_spanning_cutoff": 5120
+      },
+      "20251231": {
+        "stocks_listed_on_or_before": 5416,
+        "stocks_active_spanning_cutoff": 5181
+      }
+    },
+    "subsample_rows_checked": 200000
+  },
+  "rolling_daily_history_through_20261119": {
+    "path": "local_data\\data\\run03_rolling_inputs\\through_20261119\\daily_history.parquet",
+    "sha256": "f31232757787381ec436c764f1ed19ed272a18d7bfee98a9d5c9438d3a0220e8",
+    "size_bytes": 41064764,
+    "rows": 811066,
+    "columns": [
+      "stock_code",
+      "stock_date",
+      "raw_open",
+      "raw_high",
+      "raw_low",
+      "raw_close",
+      "physical_volume",
+      "amount",
+      "upper_limit_raw",
+      "lower_limit_raw",
+      "open",
+      "high",
+      "low",
+      "close",
+      "price_factor",
+      "price_comparable",
+      "trading_valid"
+    ],
+    "stocks": 5245,
+    "board_distribution": {
+      "SH_main_60": 1710,
+      "SH_STAR_68": 620,
+      "SZ_main_00": 1500,
+      "SZ_ChiNext_30": 1415,
+      "BJ_or_other": 0
+    },
+    "date_first": 20260401,
+    "date_last": 20261119,
+    "calendar_sessions": 156,
+    "duplicate_keys": 0,
+    "missing_counts_by_column": {
+      "stock_code": 0,
+      "stock_date": 0,
+      "raw_open": 0,
+      "raw_high": 0,
+      "raw_low": 0,
+      "raw_close": 0,
+      "physical_volume": 1,
+      "amount": 0,
+      "upper_limit_raw": 649375,
+      "lower_limit_raw": 649375,
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "price_factor": 0,
+      "price_comparable": 0,
+      "trading_valid": 0
+    },
+    "price_comparable_true_count": 811066,
+    "trading_valid_true_count": 811065,
+    "ohlc_and_unit_check": {
+      "rows": 811066,
+      "non_finite_price_rows": 0,
+      "non_positive_price_rows": 0,
+      "high_violation_rows": 0,
+      "low_violation_rows": 0,
+      "zero_or_neg_volume_rows": 1,
+      "zero_or_neg_amount_rows": 0,
+      "vwap_unit_check": {
+        "ref_basis": "raw_close",
+        "quantiles_01_05_50_95_99": [
+          0.9579806567039326,
+          0.9784688123988181,
+          1.0005111629217969,
+          1.0236122086550952,
+          1.0406673238301343
+        ],
+        "inferred_volume_unit": "shares (amount in CNY, volume in shares)"
+      }
+    },
+    "native_limit_price_coverage": {
+      "valid_limit_rows": 161664,
+      "valid_limit_rate": 0.1993228664498327,
+      "first_limit_date": 20261008,
+      "last_limit_date": 20261119,
+      "days_with_limits": 31
+    },
+    "overlap_vs_daily_prepared_full": {
+      "overlap_date_range": [
+        20260401,
+        20261016
+      ],
+      "matched_rows": 685663,
+      "matched_stocks": 5242,
+      "log_return_abs_diff_quantiles_50_99_999_max": [
+        0.0,
+        8.881784197001252e-16,
+        0.0004654986644810196,
+        0.7379608968820113
+      ],
+      "log_return_diff_over_10bp_rows": 460,
+      "volume_ratio_quantiles_01_50_99": [
+        0.9999724251729138,
+        1.0,
+        1.0000257349087052
+      ],
+      "amount_ratio_quantiles_01_50_99": [
+        0.9999964488294693,
+        1.0,
+        1.0000035627798696
+      ]
+    }
+  },
+  "upstream_kronos": {
+    "upstream_root": "local_data\\tmp\\daily_k_forecast_v2\\upstream",
+    "kronos_code": {
+      "root": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos",
+      "file_count": 5,
+      "total_bytes": 55162,
+      "dir_sha256": "7c89ba5d75f07473118d3af8a136cd7a00fd61fb8f1522e08e0fb2eea235d88e",
+      "files": {
+        "LICENSE": "acb2d194d378204e5f2be4dcd24d39ecac437903620c790c3315a96dab388fdc",
+        "model/__init__.py": "f8f856ca3fedadcaac97e196be23d1aeda1c3c9ffe8903d66d43ea3bcac6240c",
+        "model/kronos.py": "0a5f90282e2039c2de0771473419715c845def154896dbd0f5747837e6241032",
+        "model/module.py": "a07edbadc0e96804c8158c021bbc6063bb7cc43b34d7fc470d5c8ff2005a409f",
+        "requirements.txt": "b68eaa2f945d6a5726e3642ce5d6c82014b33a09c3c1bd6302f2c530db22593e"
+      }
+    },
+    "kronos_base_weights": {
+      "root": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos-base",
+      "file_count": 3,
+      "total_bytes": 409264276,
+      "dir_sha256": "d9b55d70af216b6ce4db51f1df081a96583ac1782c5c2259a5630d6e58c1b7ae",
+      "files": {
+        "config.json": "77ebc3038b647709b92be002f801d72e1a385f4c8c2c5aa1cc6cf21fcfe44eb2",
+        "model.safetensors": "abff193acab6db1a0368e9773e75799d11403b6d054ee6d5f0a11aeabc5f4b83",
+        "revision.txt": "01c3982ba7ce68290fe1f31462f0328b87a0471b840d663a8191b13d4c391551"
+      },
+      "hf_revision": "2b554741eca47781b64468546e77fef3e85130e6",
+      "config": {
+        "attn_dropout_p": 0.0,
+        "d_model": 832,
+        "ff_dim": 2048,
+        "ffn_dropout_p": 0.2,
+        "learn_te": true,
+        "n_heads": 16,
+        "n_layers": 12,
+        "resid_dropout_p": 0.2,
+        "s1_bits": 10,
+        "s2_bits": 10,
+        "token_dropout_p": 0.0
+      }
+    },
+    "kronos_tokenizer_base": {
+      "root": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos-Tokenizer-base",
+      "file_count": 3,
+      "total_bytes": 15842709,
+      "dir_sha256": "918688481e37bf39b597df9b8bef035bfd2c570a627d5fe134bbb2023bb4a8ef",
+      "files": {
+        "config.json": "2366e7ccfec76cbc19cf3c4c1b9c5d901be336ca1e83f2d2292c9bff381b77a2",
+        "model.safetensors": "59d85f6af76a2c3b8240ea06cb21db4213b4eeca053f246b23e29cf832fc6bee",
+        "revision.txt": "83c9b89404fe2fe7af774c1742b4ba6ca7a984618d18e882e66df60164ed1640"
+      },
+      "hf_revision": "0e0117387f39004a9016484a186a908917e22426",
+      "config": {
+        "attn_dropout_p": 0.0,
+        "beta": 0.05,
+        "d_in": 6,
+        "d_model": 256,
+        "ff_dim": 512,
+        "ffn_dropout_p": 0.0,
+        "gamma": 1.1,
+        "gamma0": 1.0,
+        "group_size": 4,
+        "n_dec_layers": 4,
+        "n_enc_layers": 4,
+        "n_heads": 4,
+        "resid_dropout_p": 0.0,
+        "s1_bits": 10,
+        "s2_bits": 10,
+        "zeta": 0.05
+      }
+    },
+    "matches_v2_recorded_sha256": {
+      "Kronos/model/__init__.py": true,
+      "Kronos/model/kronos.py": true,
+      "Kronos/model/module.py": true,
+      "Kronos-base/config.json": true,
+      "Kronos-base/model.safetensors": true,
+      "Kronos-Tokenizer-base/config.json": true,
+      "Kronos-Tokenizer-base/model.safetensors": true
+    },
+    "all_v2_recorded_hashes_match": true,
+    "local_files_mentioning_dates_or_pretrain": [],
+    "pretraining_cutoff_and_overlap_assessment": {
+      "paper_citation": "Shi et al., 'Kronos: A Foundation Model for the Language of Financial Markets', AAAI 2026 (released 2025).",
+      "local_verifiable_pretraining_cutoff": null,
+      "overlap_flags_by_fold": {
+        "fold_2024": "HIGH_LIKELIHOOD_PRETRAINING_OVERLAP (cannot be claimed strict out-of-sample)",
+        "fold_2025": "UNVERIFIED_POSSIBLE_OVERLAP (released in 2025; exact cutoff & A-share symbol exclusions unverified locally)",
+        "fold_2026": "POST_PAPER_LIKELY_BUT_UNVERIFIED_OFFLINE (and 2026-01..2026-09 already inspected in V2 -> exploratory only)"
+      },
+      "protocol_requirement": "All Kronos-base zero-shot metrics on 2024/2025/2026 folds MUST be flagged with pretraining-overlap caveats and NEVER described as strict out-of-sample proofs."
+    }
+  },
+  "main_repo_git_head": "dca721cd575dce145a6165eefd05f0dbfdd564d5",
+  "env": {
+    "timestamp_utc": "2026-12-18T02:54:33.143256+00:00",
+    "python_version": "3.10.19",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu_count": 32,
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "pyarrow": "25.0.1",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2",
+      "lightgbm": "4.6.0",
+      "torch": "2.5.1+cu121",
+      "safetensors": "0.7.0",
+      "TA-Lib": "0.6.8",
+      "pytest": "9.1.1"
+    },
+    "cuda": {
+      "available": true,
+      "torch_cuda_version": "12.1",
+      "device_count": 1,
+      "device_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "total_vram_mb": 8187.5,
+      "free_vram_mb": 7056.0
+    }
+  }
+}

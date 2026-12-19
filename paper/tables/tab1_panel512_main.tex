@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{Main three-fold benchmark on \texttt{panel\_512\_fixed} (Track A daily OHLCVA only, zero subsampling, exact common keys: 113,693 / 111,602 / 80,602 as-of-$t$ rows across 237 / 238 / 173 valid trading dates in 2024 / 2025 / 2026, strictly $\le$ 2026-09-24). All deep models and LightGBM report equal-weight 3-seed ensembles (seeds 7, 19, 37). \textbf{Mean}: 3-fold mean H5 close RankIC; \textbf{Open}: 3-fold mean $T{+}1$ open $\to T{+}5$ close RankIC; \textbf{Part.}: 3-fold mean partial RankIC controlling for 20-day reversal and 20-day volatility. $^{\dagger}$Kronos-base carries fold-level pretraining-overlap caveats (2024 HIGH, 2025 UNVERIFIED, 2026 EXPLORATORY). $^{\ddagger}$Separately labeled multi-family ensemble diagnostic (validation-locked blend weight); never counted as a single-model win.}
+\label{tab:panel512_main}
+\setlength{\tabcolsep}{4.2pt}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Model (Track A OHLCVA) & Params & 2024 & 2025 & 2026 & Mean & Open & Part. & MAE(pp) & Cov80 \\
+\midrule
+\textbf{qAi-RankSSM-CS (C2, Attn+FiLM)} & 72.5K & \textbf{0.1231} & \textbf{0.1473} & \textbf{0.1105} & \textbf{0.1270} & 0.0994 & 0.0842 & 4.88 & 0.789 \\
+qAi-RankSSM-Ctx (C1, CS-Context) & 50.5K & 0.1258 & 0.1446 & 0.1073 & 0.1259 & 0.0984 & 0.0827 & 4.88 & 0.785 \\
+qAi-RankSSM-CS+Reg (C3, Open/MH) & 72.5K & 0.1192 & 0.1462 & 0.1086 & 0.1247 & 0.0996 & 0.0818 & 4.88 & 0.788 \\
+qAi-RankSSM-Base (R1, DateRank) & 38.0K & 0.1038 & 0.1149 & 0.0874 & 0.1020 & 0.0769 & 0.0610 & 4.92 & 0.786 \\
+qAi-RankSSM-Base+OOF (R3) & 38.0K & 0.1071 & 0.1161 & 0.0794 & 0.1009 & 0.0762 & 0.0609 & 4.92 & 0.782 \\
+LightGBM-Selected (Val-Locked) & GBDT & 0.1075 & 0.1099 & 0.0781 & 0.0985 & 0.0813 & 0.0491 & -- & -- \\
+PatchTST-Rank & 64.5K & 0.0970 & 0.1033 & 0.0881 & 0.0961 & 0.0745 & 0.0478 & 4.92 & 0.789 \\
+DLinear-Rank & 95.1K & 0.0905 & 0.1070 & 0.0868 & 0.0947 & 0.0747 & 0.0506 & 4.93 & 0.796 \\
+Kronos-Rank-FT (LoRA, Equal-Obj)$^{\dagger}$ & 103.0M (664K) & 0.0820 & 0.1033 & 0.0934 & 0.0929 & 0.0726 & 0.0570 & 4.94 & 0.784 \\
+Kronos-ZeroShot (32d/5s, Full-512) & 103.0M (0) & -- & -- & 0.0417 & -- & 0.0367 & 0.0240 & 5.62 & 0.343 \\
+Ridge Regression (Causal Track A) & Linear & 0.0797 & 0.1025 & 0.0311 & 0.0711 & 0.0549 & 0.0413 & 4.90 & -- \\
+Reversal-20d (Pure Factor) & 0 & 0.0661 & 0.0846 & 0.0413 & 0.0640 & 0.0556 & 0.0003 & -- & -- \\
+\midrule
+CS+LGBM Fusion (Diag. Only)$^{\ddagger}$ & Blend & 0.1231 & 0.1473 & 0.1071 & 0.1258 & 0.0986 & 0.0813 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}

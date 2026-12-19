@@ -1,0 +1,53 @@
+{
+  "generated_utc": "2026-12-18T14:28:16.174536+00:00",
+  "run_dir": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official",
+  "main_repo_unchanged_vs_baseline": true,
+  "protocol_sha256": "192537946f80ea31dda5a289e190afd096d5972cc13f25ab7df9c16917af5397",
+  "commands_run": [
+    {
+      "stage": "P0_audit_protocol",
+      "cmd": "python -m daily_k_forecast_v3.cli p0 && audit && protocol"
+    },
+    {
+      "stage": "TrackA_baselines",
+      "cmd": "baselines across panel_96_v2, panel_512_fixed (3 folds), expanded_1500_asof (3 folds)"
+    },
+    {
+      "stage": "Stage1_panel96",
+      "cmd": "V3.0 P1 (B0, B1-eqsteps, B1-eqepochs, B2, B3) + V3.1 2x2 (R0_random, R0, R1, R2, R3, OOF Ridge), fold_2026, seeds 7/19/37, epochs=4, batch_size=256"
+    },
+    {
+      "stage": "Stage2_panel512",
+      "cmd": "V3.0 B1 + V3.1 2x2 (R0_random, R0, R1, R2, R3, OOF Ridge), folds 2024/2025/2026, seeds 7/19/37, epochs=3, batch_size=2048"
+    },
+    {
+      "stage": "Kronos_eval",
+      "cmd": "Kronos-base zero-shot 32d/5s, 4-way val grid (32,120)x(5,30) locked (120,30), LoRA r=8 supervised fine-tune, and panel_512_fixed 3-fold matched cohort"
+    },
+    {
+      "stage": "Stage3_expanded1500",
+      "cmd": "run_stage3_expanded1500.py --arms b1 r0 r1 r3 --folds fold_2024 fold_2025 fold_2026 --epochs 3 --batch-size 3072"
+    },
+    {
+      "stage": "Unified_scoring_report",
+      "cmd": "score_final_and_report.py"
+    }
+  ],
+  "uncompleted_items": [
+    "未启用 2026-09-25 之后的新前瞻留出期（严格遵守协议，须独立审批后再启动下一轮前瞻检验）。",
+    "未进行订单级撮合/滑点/跌停涨停/换手扣费交易回放；本报告所有指标均为统计预测排序指标，不得宣称可交易超额收益。",
+    "V3.2 增量数据源（时点行业、市场温度、集合竞价、1min/L1盘口）本轮仅完成本地可用性与泄漏风险审计，未做增量建模。",
+    "Kronos 预训练截止时间在离线环境下无法独立核实，2024/2025 折已标记预训练重叠风险，不可宣称严格样本外。",
+    "扩展日线神经网络训练受单卡 RTX 4070 8GB 预算限制，采用 1,500 股严格 as-of-2022-12-30 分层面板（Option B，2019–2026，三折 1.32M–2.01M 训练窗口），尚未对全市场 5,475 股完整训练神经网络（全市场 5,475 股切分审计已完整保留在 split_audit.json）。",
+    "等待独立 Auditor 对 Stage 3、Kronos 整合评分与最终 REPORT.md 进行独立复核，实施 Agent 不自行宣称通过验收。"
+  ],
+  "n_summary_rows": 402,
+  "n_contrast_rows": 440,
+  "n_monthly_rows": 1692,
+  "artifacts": {
+    "report_md": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\REPORT.md",
+    "ablation_summary_csv": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\ablation_summary.csv",
+    "paired_contrasts_csv": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\paired_contrasts.csv",
+    "monthly_metrics_csv": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\monthly_metrics.csv"
+  }
+}

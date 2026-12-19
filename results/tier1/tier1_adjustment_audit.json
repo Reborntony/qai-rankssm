@@ -1,0 +1,211 @@
+{
+  "feed_path": "local_data\\data\\run03_rolling_inputs\\through_20261217\\daily_history.parquet",
+  "feed_sha256": "32a17780fc37763a8915556e638ffd8d21e95c3e347f2948a249ead7bc04b9d5",
+  "single_consistent_feed_zero_splicing": true,
+  "date_span": [
+    20260401,
+    20261217
+  ],
+  "warmup_sessions_le_20260924": 122,
+  "tier1_sessions_gt_20260924": 54,
+  "unit_verification": {
+    "median_vwap_over_raw_close": 1.0005358750951419,
+    "p01_vwap_over_raw_close": 0.9568504768444795,
+    "p99_vwap_over_raw_close": 1.0421059836440958,
+    "median_vwap_over_adj_close": 0.9613296283979097,
+    "rows_vwap_ratio_outside_005_20_raw": 0,
+    "rows_vwap_ratio_outside_005_20_adj": 0,
+    "price_factor_min_med_max": [
+      1.0,
+      1.037071,
+      5.574045362130797
+    ],
+    "max_abs_close_minus_raw_x_factor": 0.0
+  },
+  "pre_holdout_overlap_vs_panel512": {
+    "overlap_rows": 57867,
+    "finite_ret1_rows": 57392,
+    "median_abs_ret1_diff": 0.0,
+    "p99_abs_ret1_diff": 2.2898349882893854e-16,
+    "max_abs_ret1_diff": 0.18251332973538034,
+    "rows_ret1_diff_gt_10bp": 21
+  },
+  "tier1_corporate_action_revisions": {
+    "panel_512_fixed": {
+      "tier1_evaluable_h5_rows": 23252,
+      "rows_with_factor_change_within_h5": 223,
+      "unique_stocks_with_factor_change": 49,
+      "max_adj_vs_raw_x_factor_return_err": 0.0,
+      "examples": [
+        {
+          "stock_code": "000403",
+          "stock_date_int": 20261016,
+          "raw_close": 9.5,
+          "raw_close_t5": 9.63,
+          "price_factor": 1.3459813738544455,
+          "pf_t5": 1.3675278436871074
+        },
+        {
+          "stock_code": "000403",
+          "stock_date_int": 20261019,
+          "raw_close": 9.7,
+          "raw_close_t5": 9.83,
+          "price_factor": 1.3459813738544455,
+          "pf_t5": 1.3675278436871074
+        },
+        {
+          "stock_code": "000403",
+          "stock_date_int": 20261020,
+          "raw_close": 9.72,
+          "raw_close_t5": 9.55,
+          "price_factor": 1.3459813738544455,
+          "pf_t5": 1.3675278436871074
+        },
+        {
+          "stock_code": "000403",
+          "stock_date_int": 20261021,
+          "raw_close": 9.75,
+          "raw_close_t5": 9.45,
+          "price_factor": 1.3459813738544455,
+          "pf_t5": 1.3675278436871074
+        },
+        {
+          "stock_code": "000403",
+          "stock_date_int": 20261022,
+          "raw_close": 9.52,
+          "raw_close_t5": 9.38,
+          "price_factor": 1.3459813738544455,
+          "pf_t5": 1.3675278436871074
+        },
+        {
+          "stock_code": "000425",
+          "stock_date_int": 20261014,
+          "raw_close": 7.27,
+          "raw_close_t5": 7.02,
+          "price_factor": 1.1008821814696104,
+          "pf_t5": 1.1070151961025776
+        },
+        {
+          "stock_code": "000425",
+          "stock_date_int": 20261015,
+          "raw_close": 7.03,
+          "raw_close_t5": 6.92,
+          "price_factor": 1.1008821814696104,
+          "pf_t5": 1.1070151961025776
+        },
+        {
+          "stock_code": "000425",
+          "stock_date_int": 20261016,
+          "raw_close": 6.91,
+          "raw_close_t5": 7.14,
+          "price_factor": 1.1008821814696104,
+          "pf_t5": 1.1070151961025776
+        },
+        {
+          "stock_code": "000425",
+          "stock_date_int": 20261019,
+          "raw_close": 7.18,
+          "raw_close_t5": 7.12,
+          "price_factor": 1.1008821814696104,
+          "pf_t5": 1.1070151961025776
+        },
+        {
+          "stock_code": "000425",
+          "stock_date_int": 20261020,
+          "raw_close": 7.22,
+          "raw_close_t5": 7.07,
+          "price_factor": 1.1008821814696104,
+          "pf_t5": 1.1070151961025776
+        }
+      ]
+    },
+    "expanded_1500_asof": {
+      "tier1_evaluable_h5_rows": 69801,
+      "rows_with_factor_change_within_h5": 731,
+      "unique_stocks_with_factor_change": 161,
+      "max_adj_vs_raw_x_factor_return_err": 0.0,
+      "examples": [
+        {
+          "stock_code": "000062",
+          "stock_date_int": 20260928,
+          "raw_close": 21.84,
+          "raw_close_t5": 20.62,
+          "price_factor": 1.0858867530728025,
+          "pf_t5": 1.1009262846028607
+        },
+        {
+          "stock_code": "000062",
+          "stock_date_int": 20260929,
+          "raw_close": 21.96,
+          "raw_close_t5": 20.56,
+          "price_factor": 1.0858867530728025,
+          "pf_t5": 1.1009262846028607
+        },
+        {
+          "stock_code": "000422",
+          "stock_date_int": 20260928,
+          "raw_close": 11.54,
+          "raw_close_t5": 10.87,
+          "price_factor": 1.0708231696836605,
+          "pf_t5": 1.0755904744350921
+        },
+        {
+          "stock_code": "000422",
+          "stock_date_int": 20260929,
+          "raw_close": 11.48,
+          "raw_close_t5": 10.77,
+          "price_factor": 1.0708231696836605,
+          "pf_t5": 1.0755904744350921
+        },
+        {
+          "stock_code": "000422",
+          "stock_date_int": 20260930,
+          "raw_close": 11.52,
+          "raw_close_t5": 10.69,
+          "price_factor": 1.0708231696836605,
+          "pf_t5": 1.0755904744350921
+        },
+        {
+          "stock_code": "000422",
+          "stock_date_int": 20261008,
+          "raw_close": 11.28,
+          "raw_close_t5": 10.33,
+          "price_factor": 1.0708231696836605,
+          "pf_t5": 1.0755904744350921
+        },
+        {
+          "stock_code": "000513",
+          "stock_date_int": 20260930,
+          "raw_close": 32.9,
+          "raw_close_t5": 28.01,
+          "price_factor": 1.1649315308449486,
+          "pf_t5": 1.206754902665344
+        },
+        {
+          "stock_code": "000513",
+          "stock_date_int": 20261008,
+          "raw_close": 29.61,
+          "raw_close_t5": 28.03,
+          "price_factor": 1.1649315308449486,
+          "pf_t5": 1.206754902665344
+        },
+        {
+          "stock_code": "000513",
+          "stock_date_int": 20261009,
+          "raw_close": 30.5,
+          "raw_close_t5": 27.95,
+          "price_factor": 1.1649315308449486,
+          "pf_t5": 1.206754902665344
+        },
+        {
+          "stock_code": "000513",
+          "stock_date_int": 20261012,
+          "raw_close": 30.46,
+          "raw_close_t5": 27.45,
+          "price_factor": 1.1649315308449486,
+          "pf_t5": 1.206754902665344
+        }
+      ]
+    }
+  }
+}

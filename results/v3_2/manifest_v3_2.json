@@ -1,0 +1,404 @@
+{
+  "generated_utc": "2026-12-18T22:55:44.061854+00:00",
+  "run_dir": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade",
+  "v32_protocol_sha256": "fdd55396a56c531be4aecb3adbc5eb1441e994f54790c4d5fa56a91c4e853623",
+  "main_repo_unchanged_vs_baseline": true,
+  "prospective_holdout_sealed": true,
+  "commands_run": [
+    {
+      "stage": "V3.2 Protocol",
+      "cmd": "python -B -m daily_k_forecast_v3.v32_protocol"
+    },
+    {
+      "stage": "V3.2 Slot #4 (Academic Baselines)",
+      "cmd": "python -B -m daily_k_forecast_v3.academic_baselines --device cuda"
+    },
+    {
+      "stage": "V3.2 Slot #4 (Kronos-Rank-FT + Full-512 ZS)",
+      "cmd": "python -B -m daily_k_forecast_v3.kronos_rank --mode all --device cuda"
+    },
+    {
+      "stage": "V3.2 Slot #5 (C1/C2/C3 + Expanded-1500 Winner)",
+      "cmd": "python -B tmp/daily_k_forecast_v3/v3_2_paper_grade/_scripts/run_v32_gpu.py --stage all --device cuda"
+    },
+    {
+      "stage": "V3.2 Unified Score & Report",
+      "cmd": "python -B tmp/daily_k_forecast_v3/v3_2_paper_grade/_scripts/score_and_report_v32.py"
+    }
+  ],
+  "uncompleted_items": [
+    "2026-09-25+ 新前瞻留出期保持严格密封未查看，等待独立 Auditor 与人工批准 NEXT_HOLDOUT_V3_PROTOCOL.md 后单独执行。",
+    "全套 V3.2 产物（REPORT_V3_2.md / manifest_v3_2.json / SHA256.txt）等待独立 Auditor 审查，本脚本不自行宣称通过独立验收。"
+  ],
+  "n_summary_rows": 140,
+  "n_contrast_rows": 156,
+  "n_monthly_rows": 744,
+  "fusion_audits": [
+    {
+      "diagnostic_type": "SEPARATE_MULTI_FAMILY_ORTHOGONAL_FUSION_DIAGNOSTIC",
+      "not_a_single_model_claim": true,
+      "fold_id": "fold_2024",
+      "model_name": "v32_lgbm_orthogonal_fusion",
+      "locked_weight_v32": 1.0,
+      "locked_weight_lgbm": 0.0,
+      "val_best_rank_ic_close": 0.1303673526686435,
+      "test_rank_ic_close": 0.12305206649946063,
+      "cross_family_score_rank_corr_test": 0.6437747318644875,
+      "validation_grid": [
+        {
+          "weight_v32": 0.0,
+          "weight_lgbm": 1.0,
+          "val_rank_ic_close": 0.09605802797909473
+        },
+        {
+          "weight_v32": 0.2,
+          "weight_lgbm": 0.8,
+          "val_rank_ic_close": 0.10570822168859795
+        },
+        {
+          "weight_v32": 0.3,
+          "weight_lgbm": 0.7,
+          "val_rank_ic_close": 0.11054809959921906
+        },
+        {
+          "weight_v32": 0.4,
+          "weight_lgbm": 0.6,
+          "val_rank_ic_close": 0.11522068255307134
+        },
+        {
+          "weight_v32": 0.5,
+          "weight_lgbm": 0.5,
+          "val_rank_ic_close": 0.11936762656094639
+        },
+        {
+          "weight_v32": 0.6,
+          "weight_lgbm": 0.4,
+          "val_rank_ic_close": 0.12299969933053773
+        },
+        {
+          "weight_v32": 0.7,
+          "weight_lgbm": 0.3,
+          "val_rank_ic_close": 0.1261261519637546
+        },
+        {
+          "weight_v32": 0.8,
+          "weight_lgbm": 0.2,
+          "val_rank_ic_close": 0.1282734030145128
+        },
+        {
+          "weight_v32": 1.0,
+          "weight_lgbm": 0.0,
+          "val_rank_ic_close": 0.1303673526686435
+        }
+      ],
+      "test_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\fusion_diagnostic\\panel_512_fixed\\v32_lgbm_orthogonal_fusion__fold_2024__test.parquet",
+      "test_parquet_sha256": "8c5b302d3407929266c52c1bd647bed1953d1bce541daa3ba82a367cd0cbc1ec",
+      "universe": "panel_512_fixed"
+    },
+    {
+      "diagnostic_type": "SEPARATE_MULTI_FAMILY_ORTHOGONAL_FUSION_DIAGNOSTIC",
+      "not_a_single_model_claim": true,
+      "fold_id": "fold_2025",
+      "model_name": "v32_lgbm_orthogonal_fusion",
+      "locked_weight_v32": 1.0,
+      "locked_weight_lgbm": 0.0,
+      "val_best_rank_ic_close": 0.12230851173051364,
+      "test_rank_ic_close": 0.14733747811146528,
+      "cross_family_score_rank_corr_test": 0.7121776888186416,
+      "validation_grid": [
+        {
+          "weight_v32": 0.0,
+          "weight_lgbm": 1.0,
+          "val_rank_ic_close": 0.09838351191677357
+        },
+        {
+          "weight_v32": 0.2,
+          "weight_lgbm": 0.8,
+          "val_rank_ic_close": 0.1057147458929148
+        },
+        {
+          "weight_v32": 0.3,
+          "weight_lgbm": 0.7,
+          "val_rank_ic_close": 0.10956046244488045
+        },
+        {
+          "weight_v32": 0.4,
+          "weight_lgbm": 0.6,
+          "val_rank_ic_close": 0.11326162598018594
+        },
+        {
+          "weight_v32": 0.5,
+          "weight_lgbm": 0.5,
+          "val_rank_ic_close": 0.11638545931696778
+        },
+        {
+          "weight_v32": 0.6,
+          "weight_lgbm": 0.4,
+          "val_rank_ic_close": 0.11891567960476304
+        },
+        {
+          "weight_v32": 0.7,
+          "weight_lgbm": 0.3,
+          "val_rank_ic_close": 0.12053047045910255
+        },
+        {
+          "weight_v32": 0.8,
+          "weight_lgbm": 0.2,
+          "val_rank_ic_close": 0.12172152431835087
+        },
+        {
+          "weight_v32": 1.0,
+          "weight_lgbm": 0.0,
+          "val_rank_ic_close": 0.12230851173051364
+        }
+      ],
+      "test_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\fusion_diagnostic\\panel_512_fixed\\v32_lgbm_orthogonal_fusion__fold_2025__test.parquet",
+      "test_parquet_sha256": "dd2d0381973fee29f7ae30d72352e95b0c09bc865ee988764c8dea5ae1796ee6",
+      "universe": "panel_512_fixed"
+    },
+    {
+      "diagnostic_type": "SEPARATE_MULTI_FAMILY_ORTHOGONAL_FUSION_DIAGNOSTIC",
+      "not_a_single_model_claim": true,
+      "fold_id": "fold_2026",
+      "model_name": "v32_lgbm_orthogonal_fusion",
+      "locked_weight_v32": 0.7,
+      "locked_weight_lgbm": 0.3,
+      "val_best_rank_ic_close": 0.1015719911755633,
+      "test_rank_ic_close": 0.1070595024484229,
+      "cross_family_score_rank_corr_test": 0.669731312762254,
+      "validation_grid": [
+        {
+          "weight_v32": 0.0,
+          "weight_lgbm": 1.0,
+          "val_rank_ic_close": 0.09318113663363985
+        },
+        {
+          "weight_v32": 0.2,
+          "weight_lgbm": 0.8,
+          "val_rank_ic_close": 0.0964566653086032
+        },
+        {
+          "weight_v32": 0.3,
+          "weight_lgbm": 0.7,
+          "val_rank_ic_close": 0.09796006981538814
+        },
+        {
+          "weight_v32": 0.4,
+          "weight_lgbm": 0.6,
+          "val_rank_ic_close": 0.09921763745262967
+        },
+        {
+          "weight_v32": 0.5,
+          "weight_lgbm": 0.5,
+          "val_rank_ic_close": 0.10025530392698294
+        },
+        {
+          "weight_v32": 0.6,
+          "weight_lgbm": 0.4,
+          "val_rank_ic_close": 0.10113241977042813
+        },
+        {
+          "weight_v32": 0.7,
+          "weight_lgbm": 0.3,
+          "val_rank_ic_close": 0.1015719911755633
+        },
+        {
+          "weight_v32": 0.8,
+          "weight_lgbm": 0.2,
+          "val_rank_ic_close": 0.10144251864433733
+        },
+        {
+          "weight_v32": 1.0,
+          "weight_lgbm": 0.0,
+          "val_rank_ic_close": 0.10033561962175172
+        }
+      ],
+      "test_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\fusion_diagnostic\\panel_512_fixed\\v32_lgbm_orthogonal_fusion__fold_2026__test.parquet",
+      "test_parquet_sha256": "7c6ce84331ee4e09cd71f1936e971c3bc6013df2d3152201bbc3b016183d4734",
+      "universe": "panel_512_fixed"
+    },
+    {
+      "diagnostic_type": "SEPARATE_MULTI_FAMILY_ORTHOGONAL_FUSION_DIAGNOSTIC",
+      "not_a_single_model_claim": true,
+      "fold_id": "fold_2024",
+      "model_name": "v32_lgbm_orthogonal_fusion",
+      "locked_weight_v32": 0.8,
+      "locked_weight_lgbm": 0.2,
+      "val_best_rank_ic_close": 0.13221800229987896,
+      "test_rank_ic_close": 0.10188288166163256,
+      "cross_family_score_rank_corr_test": 0.6833323737585928,
+      "validation_grid": [
+        {
+          "weight_v32": 0.0,
+          "weight_lgbm": 1.0,
+          "val_rank_ic_close": 0.11286058276596869
+        },
+        {
+          "weight_v32": 0.2,
+          "weight_lgbm": 0.8,
+          "val_rank_ic_close": 0.11986001674505234
+        },
+        {
+          "weight_v32": 0.3,
+          "weight_lgbm": 0.7,
+          "val_rank_ic_close": 0.12332785049863762
+        },
+        {
+          "weight_v32": 0.4,
+          "weight_lgbm": 0.6,
+          "val_rank_ic_close": 0.1264706829897248
+        },
+        {
+          "weight_v32": 0.5,
+          "weight_lgbm": 0.5,
+          "val_rank_ic_close": 0.12919616911166593
+        },
+        {
+          "weight_v32": 0.6,
+          "weight_lgbm": 0.4,
+          "val_rank_ic_close": 0.13110773643968787
+        },
+        {
+          "weight_v32": 0.7,
+          "weight_lgbm": 0.3,
+          "val_rank_ic_close": 0.1320720326786776
+        },
+        {
+          "weight_v32": 0.8,
+          "weight_lgbm": 0.2,
+          "val_rank_ic_close": 0.13221800229987896
+        },
+        {
+          "weight_v32": 1.0,
+          "weight_lgbm": 0.0,
+          "val_rank_ic_close": 0.13063169952200648
+        }
+      ],
+      "test_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\fusion_diagnostic\\expanded_1500_asof\\v32_lgbm_orthogonal_fusion__fold_2024__test.parquet",
+      "test_parquet_sha256": "145612c6de3367317dd1b4c72f2eebe3895b46f9230ee5aee2f93cc413324075",
+      "universe": "expanded_1500_asof"
+    },
+    {
+      "diagnostic_type": "SEPARATE_MULTI_FAMILY_ORTHOGONAL_FUSION_DIAGNOSTIC",
+      "not_a_single_model_claim": true,
+      "fold_id": "fold_2025",
+      "model_name": "v32_lgbm_orthogonal_fusion",
+      "locked_weight_v32": 1.0,
+      "locked_weight_lgbm": 0.0,
+      "val_best_rank_ic_close": 0.11615949826271912,
+      "test_rank_ic_close": 0.1493239250450467,
+      "cross_family_score_rank_corr_test": 0.735235698620795,
+      "validation_grid": [
+        {
+          "weight_v32": 0.0,
+          "weight_lgbm": 1.0,
+          "val_rank_ic_close": 0.0956650388685139
+        },
+        {
+          "weight_v32": 0.2,
+          "weight_lgbm": 0.8,
+          "val_rank_ic_close": 0.10163996420282441
+        },
+        {
+          "weight_v32": 0.3,
+          "weight_lgbm": 0.7,
+          "val_rank_ic_close": 0.10465606552421705
+        },
+        {
+          "weight_v32": 0.4,
+          "weight_lgbm": 0.6,
+          "val_rank_ic_close": 0.10738262675460414
+        },
+        {
+          "weight_v32": 0.5,
+          "weight_lgbm": 0.5,
+          "val_rank_ic_close": 0.10979713115449467
+        },
+        {
+          "weight_v32": 0.6,
+          "weight_lgbm": 0.4,
+          "val_rank_ic_close": 0.11180207339678978
+        },
+        {
+          "weight_v32": 0.7,
+          "weight_lgbm": 0.3,
+          "val_rank_ic_close": 0.11344396137987785
+        },
+        {
+          "weight_v32": 0.8,
+          "weight_lgbm": 0.2,
+          "val_rank_ic_close": 0.11465952692391493
+        },
+        {
+          "weight_v32": 1.0,
+          "weight_lgbm": 0.0,
+          "val_rank_ic_close": 0.11615949826271912
+        }
+      ],
+      "test_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\fusion_diagnostic\\expanded_1500_asof\\v32_lgbm_orthogonal_fusion__fold_2025__test.parquet",
+      "test_parquet_sha256": "288b0bfe878be0d4015b2fa690836156f7f42c2823146017585bc05571587e98",
+      "universe": "expanded_1500_asof"
+    },
+    {
+      "diagnostic_type": "SEPARATE_MULTI_FAMILY_ORTHOGONAL_FUSION_DIAGNOSTIC",
+      "not_a_single_model_claim": true,
+      "fold_id": "fold_2026",
+      "model_name": "v32_lgbm_orthogonal_fusion",
+      "locked_weight_v32": 1.0,
+      "locked_weight_lgbm": 0.0,
+      "val_best_rank_ic_close": 0.11870539682884725,
+      "test_rank_ic_close": 0.08863537810555948,
+      "cross_family_score_rank_corr_test": 0.6701685441233873,
+      "validation_grid": [
+        {
+          "weight_v32": 0.0,
+          "weight_lgbm": 1.0,
+          "val_rank_ic_close": 0.08854451254556829
+        },
+        {
+          "weight_v32": 0.2,
+          "weight_lgbm": 0.8,
+          "val_rank_ic_close": 0.09661531319647698
+        },
+        {
+          "weight_v32": 0.3,
+          "weight_lgbm": 0.7,
+          "val_rank_ic_close": 0.10068653987347813
+        },
+        {
+          "weight_v32": 0.4,
+          "weight_lgbm": 0.6,
+          "val_rank_ic_close": 0.1046663354255422
+        },
+        {
+          "weight_v32": 0.5,
+          "weight_lgbm": 0.5,
+          "val_rank_ic_close": 0.10838698886972861
+        },
+        {
+          "weight_v32": 0.6,
+          "weight_lgbm": 0.4,
+          "val_rank_ic_close": 0.11170094570574805
+        },
+        {
+          "weight_v32": 0.7,
+          "weight_lgbm": 0.3,
+          "val_rank_ic_close": 0.11445816916538887
+        },
+        {
+          "weight_v32": 0.8,
+          "weight_lgbm": 0.2,
+          "val_rank_ic_close": 0.11646399260887445
+        },
+        {
+          "weight_v32": 1.0,
+          "weight_lgbm": 0.0,
+          "val_rank_ic_close": 0.11870539682884725
+        }
+      ],
+      "test_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\fusion_diagnostic\\expanded_1500_asof\\v32_lgbm_orthogonal_fusion__fold_2026__test.parquet",
+      "test_parquet_sha256": "f272b1101ece06050786626196f72c5e524c16dbec7fb831ce0d7be8a01d8ab3",
+      "universe": "expanded_1500_asof"
+    }
+  ]
+}

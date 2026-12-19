@@ -1,0 +1,103 @@
+Belt Hold, Bearish
+Belt Hold, Bullish
+Candle, Black
+Candle, Short Black
+Candle, Short White
+Candle, White
+Doji, Dragonfly
+Doji, Gravestone
+Doji, Long-Legged
+Doji, Northern
+Doji, Southern
+Hammer
+Hanging Man
+High Wave
+Long Black Day
+Long White Day
+Marubozu, Black
+Marubozu, Closing Black
+Marubozu, Closing White
+Marubozu, Opening Black
+Marubozu, Opening White
+Marubozu, White
+Rickshaw Man
+Shooting Star, One-Candle
+Spinning Top, Black
+Spinning Top, White
+Takuri Line
+Above the Stomach
+Below the Stomach
+Dark Cloud Cover
+Doji, Gapping Down
+Doji, Gapping Up
+Doji Star, Bearish
+Doji Star, Bullish
+Engulfing, Bearish
+Engulfing, Bullish
+Hammer, Inverted
+Harami, Bearish
+Harami, Bullish
+Harami Cross, Bearish
+Harami Cross, Bullish
+Homing Pigeon
+In Neck
+Kicking, Bearish
+Kicking, Bullish
+Last Engulfing Bottom
+Last Engulfing Top
+Matching Low
+Meeting Lines, Bearish
+Meeting Lines, Bullish
+On Neck
+Piercing Pattern
+Separating Lines, Bearish
+Separating Lines, Bullish
+Shooting Star, Two-Candle
+Thrusting
+Tweezers Bottom
+Tweezers Top
+Window, Falling
+Window, Rising
+Abandoned Baby, Bearish
+Abandoned Baby, Bullish
+Advance Block
+Deliberation
+Doji Star, Collapsing
+Downside Gap Three Methods
+Downside Tasuki Gap
+Evening Doji Star
+Evening Star
+Identical Three Crows
+Morning Doji Star
+Morning Star
+Side-by-Side White Lines, Bearish
+Side-by-Side White Lines, Bullish
+Stick Sandwich
+Three Black Crows
+Three Inside Down
+Three Inside Up
+Three Outside Down
+Three Outside Up
+Three Stars in the South
+Three White Soldiers
+Tri-Star, Bearish
+Tri-Star, Bullish
+Two Black Gapping Candles
+Two Crows
+Unique Three-River Bottom
+Upside Gap Three Methods
+Upside Gap Two Crows
+Upside Tasuki Gap
+Concealing Baby Swallow
+Three-Line Strike, Bearish
+Three-Line Strike, Bullish
+Breakaway, Bearish
+Breakaway, Bullish
+Falling Three Methods
+Ladder Bottom
+Mat Hold
+Rising Three Methods
+8 New Price Lines
+10 New Price Lines
+12 New Price Lines
+13 New Price Lines

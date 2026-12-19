@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use qAi-RankSSM code, evaluation protocol, or aggregate benchmark results, please cite this work."
+title: "qAi-RankSSM: Objective Alignment and Causal Cross-Sectional State-Space Ranking for Equity Return Prediction"
+type: software
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/Reborntony/qai-rankssm"
+url: "https://github.com/Reborntony/qai-rankssm"
+authors:
+  - family-names: "Hu"
+    given-names: "VeryVale"
+    affiliation: "FutuData Company, Hangzhou, China"
+    email: "veryvale@gmail.com"
+  - family-names: "Ge"
+    given-names: "Husen"
+    affiliation: "iFLYTEK, Hangzhou, China"
+    email: "2431199848@qq.com"
+  - family-names: "Wang"
+    given-names: "xiaolong"
+    affiliation: "FutuData Company, Hangzhou, China"
+    email: "wxl@outlook.com"
+keywords:
+  - quantitative-finance
+  - cross-sectional-ranking
+  - state-space-models
+  - financial-time-series
+  - china-a-shares
+  - foundation-models
+  - anti-leakage

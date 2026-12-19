@@ -1,0 +1,300 @@
+{
+  "generated_for": "XTAI-FM V3.2 Future Feature Availability Audit (read-only H: disk inventory)",
+  "sector_industry_concept": {
+    "historical_point_in_time_2024_2025_exists": false,
+    "local_sources": [
+      {
+        "path": "local_data\\knowledge\\data\\kb_snapshots",
+        "snapshot_count": 27,
+        "first_snapshot": "20260222_160112",
+        "last_snapshot": "20260917",
+        "stock_coverage_first_snapshot": 5189,
+        "stock_coverage_last_snapshot": 5199,
+        "contents": "bridge_stock_industry.csv, bridge_stock_concept.csv, dim_industry.csv, dim_concept.csv (baostock CSRC on 2026-02-22; QMT SW1/SW2/SW3/CSRC daily 2026-08-16..2026-09-17)",
+        "first_available_at": "Snapshot timestamp (e.g. 2026-02-22 16:01+08:00; daily 2026-08-16..2026-09-17 ~19:06+08:00)"
+      },
+      {
+        "path": "local_data\\cache\\qmt_datacenter\\datadir\\SectorData\\history",
+        "file_count": 0,
+        "status": "EMPTY (no historical sector membership archives)"
+      },
+      {
+        "path": "local_data\\cache\\qmt_datacenter\\datadir\\SectorData\\latest",
+        "file_count": 102,
+        "status": "Latest-only undated QMT .fe snapshots (102 sector files)"
+      },
+      {
+        "path": "local_data\\data\\datadir\\SectorData\\history",
+        "file_count": 0,
+        "status": "EMPTY; latest/ only has 1 empty stub HA股.fe"
+      }
+    ],
+    "leakage_risks": [
+      "CRITICAL: No point-in-time historical industry/concept membership exists locally before 2026-02-22.",
+      "Applying 2026 snapshots to 2024-2025 folds introduces reclassification and concept-emergence lookahead bias (concepts are often coined after rallies).",
+      "Strictly usable in V3.2 only prospectively on dates >= snapshot_date, or after acquiring dated point-in-time SW/CSRC effective-date history."
+    ]
+  },
+  "market_temperature": {
+    "local_sources": [
+      {
+        "name": "derived_adjusted_limit_proxy_early",
+        "path": "local_data\\tmp\\daily_k_forecast_v2\\kronos_challenge\\temperature_daily_early.parquet",
+        "sha256": "8f611ebd8e7cbdfeed18ac5e6b1060819a6780c928ba86fc05373b51470b3552",
+        "rows": 1877,
+        "date_range": [
+          20190102,
+          20260924
+        ],
+        "columns": [
+          "eligible",
+          "upper_touch",
+          "lower_touch",
+          "upper_close",
+          "lower_close",
+          "upper_failed",
+          "lower_failed",
+          "observed",
+          "upper_close_share",
+          "lower_close_share",
+          "upper_failed_share",
+          "lower_failed_share",
+          "upper_failed_given_touch"
+        ],
+        "note": "Computed from daily_prepared_full adjusted OHLC proxy"
+      },
+      {
+        "name": "derived_adjusted_limit_proxy_late",
+        "path": "local_data\\tmp\\daily_k_forecast_v2\\kronos_challenge\\temperature_daily_late.parquet",
+        "sha256": "863c22fcedf9ae84b948d3607dbedd9920be4262a31282279b75e1ef54b8c265",
+        "rows": 156,
+        "date_range": [
+          20260401,
+          20261119
+        ],
+        "columns": [
+          "eligible",
+          "upper_touch",
+          "lower_touch",
+          "upper_close",
+          "lower_close",
+          "upper_failed",
+          "lower_failed",
+          "observed",
+          "upper_close_share",
+          "lower_close_share",
+          "upper_failed_share",
+          "lower_failed_share",
+          "upper_failed_given_touch"
+        ],
+        "note": "Computed from rolling daily_history + audited against native limits"
+      }
+    ],
+    "native_limit_price_source": {
+      "path": "local_data\\data\\run03_rolling_inputs\\through_20261119\\daily_history.parquet",
+      "note": "Contains upper_limit_raw and lower_limit_raw for recent rolling sessions; full archive 2016-2026 only supports adjusted-price limit proxy."
+    },
+    "first_available_at": "15:05-15:30 Asia/Shanghai on session t (after full-market daily close consolidation).",
+    "leakage_risks": [
+      "Must use strictly <= t cross-sectional counts; never normalize using future-session mean/std.",
+      "Adjusted-price limit proxy has small misclassification on ST (5% limit) and IPO/new-listing days unless ST/listing status is point-in-time."
+    ]
+  },
+  "auction": {
+    "local_sources": [
+      {
+        "name": "auction_numeric_backfill_20261119_inputs",
+        "path": "local_data\\data\\auction_numeric_backfill\\20261119_5class\\inputs",
+        "file_count": 205,
+        "date_range": [
+          "20260106",
+          "20261119"
+        ],
+        "sample_stocks_per_day": 5149,
+        "feature_count": 217,
+        "first_available_at": "09:25:05 Asia/Shanghai on session t (call auction close)."
+      },
+      {
+        "name": "run03_rolling_auction_history_through_20261119",
+        "path": "local_data\\data\\run03_rolling_inputs\\through_20261119\\auction_history",
+        "file_count": 33,
+        "date_range": [
+          "20260928",
+          "20261119"
+        ]
+      },
+      {
+        "name": "run03_rolling_auction_history_through_20261217",
+        "path": "local_data\\data\\run03_rolling_inputs\\through_20261217\\auction_history",
+        "file_count": 50,
+        "date_range": [
+          "20260928",
+          "20261217"
+        ]
+      },
+      {
+        "name": "auction9_multiday_metadata",
+        "path": "local_data\\data\\auction9_multiday\\metadata.csv",
+        "rows": 310091,
+        "stocks": 5110,
+        "days": 143,
+        "date_range": [
+          20251013,
+          20260604
+        ]
+      }
+    ],
+    "audited_auction_outages": {
+      "20261207": {
+        "reason": "Windows excluded TCP port range 58574-58873 blocked QMT DataCenter whole_quote collection before 09:25; genuine whole_quote archive does not exist for 20261207.",
+        "recorded_at": "2026-12-08"
+      },
+      "20261211": {
+        "reason": "No genuine whole_quote raw tick archive or historical auction parquet was found in the audited local data/cache/video archives. Collection failure cause is unconfirmed; historical QMT ticks are not substituted for genuine receipt timestamps.",
+        "recorded_at": "2026-12-15T09:59:48.376652+08:00",
+        "evidence": "tmp/run03_history_repair_20261215/archive_search.json",
+        "evidence_sha256": "ecef1414f2edbf968fdc65c48373ad16f83a78d991b34a65ddf0065be9700354",
+        "missing_archive": "local_archive\\tick_data\\20261211\\auction_tick_raw_20261211_merged.json"
+      },
+      "20261214": {
+        "reason": "No genuine whole_quote raw tick archive or historical auction parquet was found in the audited local data/cache/video archives. Collection failure cause is unconfirmed; historical QMT ticks are not substituted for genuine receipt timestamps.",
+        "recorded_at": "2026-12-15T09:59:48.376652+08:00",
+        "evidence": "tmp/run03_history_repair_20261215/archive_search.json",
+        "evidence_sha256": "ecef1414f2edbf968fdc65c48373ad16f83a78d991b34a65ddf0065be9700354",
+        "missing_archive": "local_archive\\tick_data\\20261214\\auction_tick_raw_20261214_merged.json"
+      }
+    },
+    "historical_2024_2025_coverage": "Absent in numeric backfill (starts 2026-01-06); tick_l1 2025 only starts at 09:25:00 (lacks 09:15-09:24 trajectory).",
+    "leakage_risks": [
+      "STRICT TIMING SEPARATION: Session t+1 auction features are available at 09:25+08:00 on t+1 and MUST NEVER be fed into a post-close-of-t model.",
+      "Only session <= t auction features are legal for a close-of-t model; t+1 09:25 auction requires a separate 09:25-updated track evaluated on O[t+1]->C[t+5]."
+    ]
+  },
+  "minute_1min": {
+    "root": "local_intraday\\1min",
+    "years": {
+      "2016": {
+        "layout": "year/2016年/{EX}.{code}.csv",
+        "stock_yearly_csv_count": 3038
+      },
+      "2017": {
+        "layout": "year/2017年/{EX}.{code}.csv",
+        "stock_yearly_csv_count": 3475
+      },
+      "2018": {
+        "layout": "year/2018年/{EX}.{code}.csv",
+        "stock_yearly_csv_count": 3575
+      },
+      "2019": {
+        "layout": "year/2019年/{EX}.{code}.csv",
+        "stock_yearly_csv_count": 3771
+      },
+      "2020": {
+        "layout": "year/2020年/{EX}.{code}.csv",
+        "stock_yearly_csv_count": 4156
+      },
+      "2021": {
+        "layout": "year/2021年/{EX}.{code}.csv",
+        "stock_yearly_csv_count": 4618
+      },
+      "2022": {
+        "layout": "year/2022年/{EX}.{code}.csv",
+        "stock_yearly_csv_count": 4946
+      },
+      "2023": {
+        "layout": "year/2023年/{EX}.{code}.csv",
+        "stock_yearly_csv_count": 5141
+      },
+      "2024": {
+        "layout": "year/output/YYYYMM/YYYYMMDD/{code}.csv",
+        "days": 242,
+        "date_range": [
+          "20240102",
+          "20241231"
+        ],
+        "sample_stocks_on_first_day": 5025
+      },
+      "2025": {
+        "layout": "year/output/YYYYMM/YYYYMMDD/{code}.csv",
+        "days": 243,
+        "date_range": [
+          "20250102",
+          "20251231"
+        ],
+        "sample_stocks_on_first_day": 5186
+      },
+      "2026": {
+        "layout": "year/output/YYYYMM/YYYYMMDD/{code}.csv",
+        "days": 178,
+        "date_range": [
+          "20260105",
+          "20260924"
+        ],
+        "sample_stocks_on_first_day": 5250
+      }
+    },
+    "first_available_at": "15:01 Asia/Shanghai on session t (after closing call auction finalizes at 15:00).",
+    "leakage_risks": [
+      "2024 early files have 100x volume scaling anomaly and 09:30 call auction row; 2025-2026 omit 14:58/14:59.",
+      "2016-2023 files use naive local timestamps, Chinese headers, and volume in lots (手), requiring separate reconciliation against raw daily prices before any use.",
+      "2026 local 1min archive currently ends at 2026-09-24 (no Oct-Nov 2026 minutes on H: disk)."
+    ]
+  },
+  "tick_l1": {
+    "root": "local_intraday\\tick_l1",
+    "years": {
+      "2025": {
+        "layout": "year/YYYYMM/YYYYMMDD/{code}.csv",
+        "days": 243,
+        "date_range": [
+          "20250102",
+          "20251231"
+        ],
+        "sample_stocks_on_first_day": 5110,
+        "schema_encoding": "GBK/GB18030 Chinese headers, 09:25:00..15:00:00 naive timestamps (lacks 09:15-09:24 pre-auction ticks)"
+      },
+      "2026": {
+        "layout": "year/YYYYMM/YYYYMMDD/{code}.csv",
+        "days": 178,
+        "date_range": [
+          "20260105",
+          "20260924"
+        ],
+        "sample_stocks_on_first_day": 5250,
+        "schema_encoding": "UTF-8 English headers with JSON quotes array, 09:15:00+08:00..15:34:51+08:00 (includes pre-auction & post-15:00 ticks)"
+      }
+    },
+    "first_available_at": "15:01+08:00 for <=15:00 session t ticks; 09:25:05+08:00 for session t+1 auction ticks (2026 only).",
+    "leakage_risks": [
+      "2026 tick_l1 files contain post-close timestamps up to 15:34:51+08:00; must strictly filter timestamp <= 15:00:00+08:00 for regular-session features.",
+      "2025 vs 2026 schema, encoding, and start-time (09:25 vs 09:15) discontinuity prevents naive pooling of call-auction features across 2025 and 2026.",
+      "No 2024 tick_l1 data exists locally (~3.38 TB total for 2025-2026 only)."
+    ]
+  },
+  "env": {
+    "timestamp_utc": "2026-12-18T02:54:31.879997+00:00",
+    "python_version": "3.10.19",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu_count": 32,
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "pyarrow": "25.0.1",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2",
+      "lightgbm": "4.6.0",
+      "torch": "2.5.1+cu121",
+      "safetensors": "0.7.0",
+      "TA-Lib": "0.6.8",
+      "pytest": "9.1.1"
+    },
+    "cuda": {
+      "available": true,
+      "torch_cuda_version": "12.1",
+      "device_count": 1,
+      "device_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "total_vram_mb": 8187.5,
+      "free_vram_mb": 7056.0
+    }
+  }
+}

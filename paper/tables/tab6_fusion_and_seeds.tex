@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{Diagnostics: \textbf{Left}: Separately labeled cross-family orthogonal fusion diagnostic (\texttt{v32\_lgbm\_orthogonal\_fusion}, blending daily rank-standardized \texttt{qAi-RankSSM-CS} [\texttt{v32\_cs\_attn}] and \texttt{lgbm\_selected} with weight $w \in \{0.0, 0.2, 0.3, \dots, 0.8, 1.0\}$ locked strictly on validation). On 4 of 6 universe-folds, validation selects $w=1.0$ (100\% RankSSM-CS). \textbf{Right}: Per-seed (7, 19, 37) test H5 close RankIC spread on \texttt{panel\_512\_fixed}.}
+\label{tab:fusion_and_seeds}
+\setlength{\tabcolsep}{4.0pt}
+\scriptsize
+\begin{tabular}{@{}lrrrr|llrrr@{}}
+\toprule
+\multicolumn{5}{c|}{Orthogonal Fusion Diagnostic (Non-Single-Model)} & \multicolumn{5}{c}{Per-Seed Spread (\texttt{panel\_512\_fixed}, $n=3$)} \\
+\midrule
+Universe / Fold & $w_{\text{CS}}/w_{\text{LGB}}$ & Corr & Val IC & Test IC & Model & Fold & Mean & SD & Range \\
+\midrule
+\texttt{512} / 2024 & 1.0/0.0 & 0.644 & 0.1304 & 0.1231 & RankSSM-CS (C2) & 2024 & 0.1160 & 0.0091 & [0.106, 0.124] \\
+\texttt{512} / 2025 & 1.0/0.0 & 0.712 & 0.1223 & 0.1473 & RankSSM-CS (C2) & 2025 & 0.1419 & 0.0050 & [0.138, 0.147] \\
+\texttt{512} / 2026 & 0.7/0.3 & 0.670 & 0.1016 & 0.1071 & RankSSM-CS (C2) & 2026 & 0.1048 & 0.0092 & [0.098, 0.115] \\
+\texttt{1500} / 2024 & 0.8/0.2 & 0.683 & 0.1322 & 0.1019 & RankSSM-Ctx (C1) & 2024 & 0.1193 & 0.0071 & [0.113, 0.127] \\
+\texttt{1500} / 2025 & 1.0/0.0 & 0.735 & 0.1162 & 0.1493 & RankSSM-Ctx (C1) & 2025 & 0.1385 & 0.0094 & [0.129, 0.148] \\
+\texttt{1500} / 2026 & 1.0/0.0 & 0.670 & 0.1187 & 0.0886 & RankSSM-Ctx (C1) & 2026 & 0.1024 & 0.0103 & [0.095, 0.114] \\
+ & & & &  & Kronos-Rank & 2024 & 0.0806 & 0.0013 & [0.080, 0.082] \\
+ & & & &  & Kronos-Rank & 2025 & 0.1013 & 0.0042 & [0.098, 0.106] \\
+ & & & &  & Kronos-Rank & 2026 & 0.0907 & 0.0021 & [0.089, 0.093] \\
+ & & & &  & PatchTST & 2024 & 0.0902 & 0.0147 & [0.073, 0.100] \\
+ & & & &  & PatchTST & 2025 & 0.0985 & 0.0051 & [0.093, 0.102] \\
+ & & & &  & PatchTST & 2026 & 0.0839 & 0.0066 & [0.076, 0.089] \\
+\bottomrule
+\end{tabular}
+\end{table*}

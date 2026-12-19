@@ -1,0 +1,155 @@
+{
+  "panel_512_fixed": {
+    "ridge": {
+      "label": "panel_512_fixed/ridge_fold2026",
+      "rows_checked": 80602,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "tolerance": 1e-06,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\panel_512_fixed\\fold_2026\\predictions\\ridge_seed_det_test.parquet"
+    },
+    "lgbm_selected": {
+      "label": "panel_512_fixed/lgbm_selected_fold2026",
+      "rows_checked": 80602,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "tolerance": 1e-06,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\panel_512_fixed\\fold_2026\\predictions\\lgbm_selected_ensemble_test.parquet",
+      "seeds": [
+        {
+          "seed": 7,
+          "best_iteration": 81
+        },
+        {
+          "seed": 19,
+          "best_iteration": 109
+        },
+        {
+          "seed": 37,
+          "best_iteration": 157
+        }
+      ],
+      "n_estimators": 500,
+      "n_jobs": 12
+    },
+    "v32_cs_attn": {
+      "label": "v32_cs_attn_fold2026",
+      "rows_checked": 80602,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "tolerance": 0.0001,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\predictions\\v32_cs_attn__fold_2026__ensemble_test.parquet"
+    },
+    "v32_cs_context": {
+      "label": "v32_cs_context_fold2026",
+      "rows_checked": 80602,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "tolerance": 0.0001,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\predictions\\v32_cs_context__fold_2026__ensemble_test.parquet"
+    },
+    "v32_full": {
+      "label": "v32_full_fold2026",
+      "rows_checked": 80602,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "tolerance": 0.0001,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\predictions\\v32_full__fold_2026__ensemble_test.parquet"
+    },
+    "r1_date_ranking": {
+      "label": "r1_date_ranking_fold2026",
+      "rows_checked": 80602,
+      "max_abs_diff": 1.9111320549436428e-05,
+      "mean_abs_diff": 4.021773945784527e-06,
+      "tolerance": 0.0001,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\panel512\\predictions\\r1_date_ranking__fold_2026__ensemble_test.parquet"
+    },
+    "dlinear_rank": {
+      "label": "dlinear_rank_fold2026",
+      "rows_checked": 80602,
+      "max_abs_diff": 9.83613354565982e-06,
+      "mean_abs_diff": 6.613921393088365e-07,
+      "tolerance": 0.0005,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\predictions\\dlinear_rank__fold_2026__ensemble_test.parquet"
+    },
+    "patchtst_rank": {
+      "label": "patchtst_rank_fold2026",
+      "rows_checked": 80602,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "tolerance": 0.0005,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\predictions\\patchtst_rank__fold_2026__ensemble_test.parquet"
+    },
+    "kronos_rank_ft": {
+      "label": "kronos_rank_ft_fold2026",
+      "rows_checked": 80602,
+      "max_abs_diff": 0.000312941730953753,
+      "mean_abs_diff": 2.1198039598079528e-05,
+      "tolerance": 0.0005,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\kronos_rank_ft\\panel_512_fixed\\fold_2026\\predictions\\kronos_rank_ft__fold_2026__ensemble_test.parquet"
+    }
+  },
+  "expanded_1500_asof": {
+    "ridge": {
+      "label": "expanded_1500_asof/ridge_fold2026",
+      "rows_checked": 243446,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "tolerance": 1e-06,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\expanded_1500_asof\\fold_2026\\predictions\\ridge_seed_det_test.parquet"
+    },
+    "lgbm_selected": {
+      "label": "expanded_1500_asof/lgbm_selected_fold2026",
+      "rows_checked": 243446,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "tolerance": 1e-06,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\expanded_1500_asof\\fold_2026\\predictions\\lgbm_selected_ensemble_test.parquet",
+      "seeds": [
+        {
+          "seed": 7,
+          "best_iteration": 3
+        },
+        {
+          "seed": 19,
+          "best_iteration": 2
+        },
+        {
+          "seed": 37,
+          "best_iteration": 2
+        }
+      ],
+      "n_estimators": 400,
+      "n_jobs": 12
+    },
+    "v32_cs_attn": {
+      "label": "v32_cs_attn_fold2026",
+      "rows_checked": 243446,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "tolerance": 0.0001,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\expanded1500\\predictions\\v32_cs_attn__fold_2026__ensemble_test.parquet"
+    },
+    "r1_date_ranking": {
+      "label": "r1_date_ranking_fold2026",
+      "rows_checked": 243446,
+      "max_abs_diff": 1.597750628360567e-05,
+      "mean_abs_diff": 2.0936270883869447e-06,
+      "tolerance": 0.0001,
+      "passed": true,
+      "saved_parquet": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\expanded_1500\\predictions\\r1_date_ranking__fold_2026__ensemble_test.parquet"
+    }
+  }
+}

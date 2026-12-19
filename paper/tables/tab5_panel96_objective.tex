@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Objective alignment and small-universe cross-sectional ablation on \texttt{panel\_96\_v2} (\texttt{fold\_2026}, 15,704 as-of-$t$ rows, 173 dates). Replacing generative token-CE LoRA (0.0215) with our pairwise ranking objective rescues Kronos to 0.0733 (+0.0518, $p_{\text{Holm}}=0.0442$). On this small 96-stock universe, \texttt{v32\_cs\_context} leads all learned models (0.0765), whereas within-date attention (\texttt{v32\_cs\_attn}, 0.0708) requires broader cross-sections (512--1,500 stocks) to outperform C1.}
+\label{tab:panel96_objective}
+\setlength{\tabcolsep}{4.0pt}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model (\texttt{panel\_96\_v2}, 2026) & Close & Open & Part. & MAE(pp) \\
+\midrule
+qAi-RankSSM-Ctx (C1, CS-Context) & 0.0765 & 0.0598 & 0.0272 & 5.57 \\
+PatchTST-Rank & 0.0759 & 0.0623 & 0.0263 & 5.56 \\
+DLinear-Rank & 0.0734 & 0.0603 & 0.0248 & 5.54 \\
+Kronos-Rank-FT (LoRA, Equal-Obj)$^{\dagger}$ & 0.0733 & 0.0587 & 0.0428 & 5.57 \\
+qAi-RankSSM-Base (R1, DateRank) & 0.0716 & 0.0573 & 0.0202 & 5.54 \\
+\textbf{qAi-RankSSM-CS (C2, Attn+FiLM)} & 0.0708 & 0.0544 & 0.0258 & 5.55 \\
+qAi-RankSSM-Base+OOF (R3) & 0.0687 & 0.0560 & 0.0279 & 5.57 \\
+qAi-RankSSM-CS+Reg (C3, Open/MH) & 0.0660 & 0.0503 & 0.0207 & 5.56 \\
+LightGBM-Selected (Val-Locked) & 0.0655 & 0.0556 & 0.0174 & -- \\
+Kronos-ZeroShot (32d/5s) & 0.0368 & 0.0268 & 0.0005 & 6.12 \\
+Kronos-LoRA-CE (Token-CE) & 0.0215 & 0.0139 & 0.0063 & 6.53 \\
+Reversal-20d (Pure Factor) & 0.0812 & 0.0724 & 0.0024 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

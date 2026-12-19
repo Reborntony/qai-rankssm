@@ -1,0 +1,546 @@
+{
+  "v32_protocol_sha256": "fdd55396a56c531be4aecb3adbc5eb1441e994f54790c4d5fa56a91c4e853623",
+  "protocol_version": "xtai_fm_v3_2_paper_grade_frozen_v1",
+  "parent_v30_v31_protocol_sha256": "192537946f80ea31dda5a289e190afd096d5972cc13f25ab7df9c16917af5397",
+  "parent_commits": {
+    "v3_0": "495697ee685afba3a1b42f0a717b36959497282a",
+    "v3_1": "9364391a797da903b3e1f5cba2ad036a6ffd2af5"
+  },
+  "study_nature": "EXPLORATORY_HISTORICAL_PAPER_GRADE_RESEARCH_ONLY",
+  "prospective_holdout_sealed": true,
+  "sealed_holdout_after_date": 20260924,
+  "sealed_holdout_policy": "Dates strictly > 2026-09-24 are SEALED. ZERO return/label inspection, ZERO feature fitting, and ZERO model inference may execute on dates > 2026-09-24 during V3.2. Only metadata-only (code, date) availability checks are permitted for drafting NEXT_HOLDOUT_V3_PROTOCOL.md.",
+  "immutable_prior_run_dirs": [
+    "v3_0_audit",
+    "v3_0_baselines",
+    "v3_0_kronos",
+    "v3_0_v3_1_official"
+  ],
+  "immutable_prior_dirs_verified": {
+    "v3_0_audit": true,
+    "v3_0_baselines": true,
+    "v3_0_kronos": true,
+    "v3_0_v3_1_official": true
+  },
+  "output_layout": {
+    "v32_root": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade",
+    "baselines_and_kronos_rank": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank",
+    "models": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models",
+    "report_md": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\REPORT_V3_2.md",
+    "manifest_json": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\manifest_v3_2.json"
+  },
+  "forecast_contract": {
+    "clock": "Post-close of trading session t (<= 15:30 Asia/Shanghai), strictly before open of t+1.",
+    "horizon": 5,
+    "lookback_default": 32,
+    "primary_target": "h5_actual_close_log_relative = log(C[t+5] / C[t])",
+    "secondary_open_target": "from_next_open = log(C[t+5] / O[t+1])",
+    "primary_metric": "daily_equal_weight_spearman_rank_ic_h5_close",
+    "score_column": "score_primary",
+    "min_stocks_per_day": 30,
+    "ties": "average_rank",
+    "include_flat_returns": true,
+    "constant_score_handling": "counted_and_excluded_never_zero_filled",
+    "canonical_prediction_schema_cols": 63
+  },
+  "strict_causality_invariants_v32": [
+    "Day-t cross-sectional percentile ranks, demeaned indicators, Market Temperature, and within-date attention MUST be computed over the as-of-t eligible universe ONLY—NEVER filtered by future t+5 label availability.",
+    "Setting any stock's future t+1..t+5 prices or targets to NaN MUST leave day-t cross-sectional features, market temperature, and model outputs bit-identical.",
+    "Within-date cross-sectional attention MUST be strictly masked by date_id: perturbing stock j on date t2 != t1 MUST NOT change stock i's representation/prediction on date t1.",
+    "Within-date cross-sectional attention MUST be permutation-equivariant with respect to stock ordering inside each date.",
+    "No historical 2024/2025 industry/concept snapshots (unverified PIT before 2026-02-22) enter Track A or V3.2 exploratory 2024-2026 training.",
+    "Kronos-base zero-shot and Kronos-Rank fine-tune NEVER copy quantile or prediction columns from any other model."
+  ],
+  "cross_sectional_and_temperature_features": {
+    "cs_indicators": [
+      "r1",
+      "r5",
+      "r20",
+      "vol20",
+      "log_volume",
+      "log_amount",
+      "volume_ratio_20",
+      "close_position_20",
+      "amplitude"
+    ],
+    "cs_transforms": [
+      "within_date_asof_percentile_rank_scaled_minus1_to_1",
+      "within_date_asof_demeaned"
+    ],
+    "market_temperature_vector": [
+      "mkt_breadth_up",
+      "mkt_median_r1",
+      "mkt_iqr_r1",
+      "mkt_cs_dispersion_r1",
+      "mkt_turnover_surge",
+      "mkt_vol20_median",
+      "mkt_trend_r20_median"
+    ],
+    "available_at": "15:05-15:30 Asia/Shanghai on session t (same daily OHLCVA source -> Track A_ohlcva)."
+  },
+  "universes": {
+    "panel_96_v2": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\mf_panel_96.parquet",
+      "sha256": "2fea9ddb31fcedb417a4901693ce5a0b1436084b76997d30d066884570e3a63d",
+      "applicable_folds": [
+        "fold_2026"
+      ]
+    },
+    "panel_512_fixed": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\history_2016_20261016_512_sample.parquet",
+      "sha256": "1b07cb84b3efaedf9589f89d82c83e81e2ea0dd633b7c6ab0e58e15ae4256d51",
+      "applicable_folds": [
+        "fold_2024",
+        "fold_2025",
+        "fold_2026"
+      ]
+    },
+    "expanded_1500_asof": {
+      "universe_name": "expanded_1500_asof",
+      "source_path": "local_data\\tmp\\daily_prepared_full_20261016_adjusted_consistent.parquet",
+      "start_date": 20190101,
+      "end_date": 20260924,
+      "universe_as_of": 20221230,
+      "max_stocks": 1500,
+      "universe_seed": 83,
+      "a_share_only": true,
+      "applicable_folds": [
+        "fold_2024",
+        "fold_2025",
+        "fold_2026"
+      ],
+      "sha256": "eda66357a6442bdebc9d5537719faaa444efb8de76aad082de0290118ba20843"
+    }
+  },
+  "folds": [
+    {
+      "fold_id": "fold_2024",
+      "test_year": 2024,
+      "train_end": 20230630,
+      "valid_end": 20231231,
+      "test_end": 20241231,
+      "train_end_str": "2023-06-30",
+      "valid_end_str": "2023-12-31",
+      "test_end_str": "2024-12-31",
+      "validation_min_months": 6,
+      "kronos_pretraining_overlap_flag": "HIGH_LIKELIHOOD_PRETRAINING_OVERLAP",
+      "exploratory_only": true
+    },
+    {
+      "fold_id": "fold_2025",
+      "test_year": 2025,
+      "train_end": 20240630,
+      "valid_end": 20241231,
+      "test_end": 20251231,
+      "train_end_str": "2024-06-30",
+      "valid_end_str": "2024-12-31",
+      "test_end_str": "2025-12-31",
+      "validation_min_months": 6,
+      "kronos_pretraining_overlap_flag": "UNVERIFIED_POSSIBLE_OVERLAP",
+      "exploratory_only": true
+    },
+    {
+      "fold_id": "fold_2026",
+      "test_year": 2026,
+      "train_end": 20250630,
+      "valid_end": 20251231,
+      "test_end": 20260924,
+      "train_end_str": "2025-06-30",
+      "valid_end_str": "2025-12-31",
+      "test_end_str": "2026-09-24",
+      "validation_min_months": 6,
+      "kronos_pretraining_overlap_flag": "POST_PAPER_LIKELY_BUT_UNVERIFIED_OFFLINE_AND_EXPLORATORY_INSPECTED",
+      "exploratory_only": true
+    }
+  ],
+  "seeds_and_ensemble": {
+    "train_seeds": [
+      7,
+      19,
+      37
+    ],
+    "single_model_score_aggregation": "3-seed equal-weight arithmetic mean of score_primary across seeds [7, 19, 37] (per-seed reported separately).",
+    "post_hoc_best_seed_forbidden": true
+  },
+  "models": {
+    "v32_cs_context": {
+      "arm_code": "C1",
+      "track": "A_ohlcva",
+      "category": "xtai_fm_v32_ablation",
+      "is_ensemble_diagnostic": false,
+      "base_backbone": "v31_r1_ssm_width32_no_static_linear_residual",
+      "description": "V3.1 R1 SSM backbone + strictly causal as-of-t within-date cross-sectional percentile ranks ([-1,1]) and demeaned indicators + strictly <=t daily Market Temperature vector.",
+      "training_objective": "DateBatchSampler + cross_sectional_pairwise_ranking_loss + pinball + direction BCE",
+      "seeds": [
+        7,
+        19,
+        37
+      ],
+      "universes_and_folds": {
+        "panel_96_v2": [
+          "fold_2026"
+        ],
+        "panel_512_fixed": [
+          "fold_2024",
+          "fold_2025",
+          "fold_2026"
+        ]
+      },
+      "selection_rule": "best validation fold H5 close RankIC / validation loss strictly on valid split"
+    },
+    "v32_cs_attn": {
+      "arm_code": "C2",
+      "track": "A_ohlcva",
+      "category": "xtai_fm_v32_ablation",
+      "is_ensemble_diagnostic": false,
+      "base_backbone": "v32_cs_context",
+      "description": "C1 + permutation-equivariant Within-Date Cross-Sectional Attention (strictly masked within date_id, O(N_t) global-summary / multi-head cross-sectional mixing) + Market-Temperature FiLM Regime Gating with date-shared dropout regularization.",
+      "training_objective": "DateBatchSampler + cross_sectional_pairwise_ranking_loss + pinball + direction BCE",
+      "seeds": [
+        7,
+        19,
+        37
+      ],
+      "universes_and_folds": {
+        "panel_96_v2": [
+          "fold_2026"
+        ],
+        "panel_512_fixed": [
+          "fold_2024",
+          "fold_2025",
+          "fold_2026"
+        ]
+      },
+      "selection_rule": "best validation fold H5 close RankIC / validation loss strictly on valid split"
+    },
+    "v32_full": {
+      "arm_code": "C3",
+      "track": "A_ohlcva",
+      "category": "xtai_fm_v32_ablation",
+      "is_ensemble_diagnostic": false,
+      "base_backbone": "v32_cs_attn",
+      "description": "C1 + C2 + multi-horizon / open-to-close-aware ranking regularization while preserving fixed score_primary = h5_pred_close_log_relative (never swapped post-hoc).",
+      "training_objective": "DateBatchSampler + primary H5 close pairwise ranking loss + auxiliary multi-horizon / open-to-close ranking regularization + pinball + direction BCE",
+      "seeds": [
+        7,
+        19,
+        37
+      ],
+      "universes_and_folds": {
+        "panel_96_v2": [
+          "fold_2026"
+        ],
+        "panel_512_fixed": [
+          "fold_2024",
+          "fold_2025",
+          "fold_2026"
+        ]
+      },
+      "selection_rule": "best validation fold H5 close RankIC / validation loss strictly on valid split"
+    },
+    "v32_winner_expanded1500": {
+      "arm_code": "C_WIN_1500",
+      "track": "A_ohlcva",
+      "category": "xtai_fm_v32_scale_validation",
+      "is_ensemble_diagnostic": false,
+      "description": "Single architecture winner among {v32_cs_context, v32_cs_attn, v32_full} locked strictly by 3-fold validation H5 close RankIC on panel_512_fixed, evaluated cleanly on expanded_1500_asof.",
+      "seeds": [
+        7,
+        19,
+        37
+      ],
+      "universes_and_folds": {
+        "expanded_1500_asof": [
+          "fold_2024",
+          "fold_2025",
+          "fold_2026"
+        ]
+      },
+      "selection_rule": "locked strictly on panel_512_fixed validation mean H5 close RankIC before running expanded_1500_asof"
+    },
+    "kronos_rank_ft": {
+      "arm_code": "K_RANK_FT",
+      "track": "A_ohlcva",
+      "category": "equal_objective_foundation_model",
+      "is_ensemble_diagnostic": false,
+      "description": "Kronos-base (bf16, LoRA rank=8) with single-pass encoder pooling + H5 return/ranking head trained under the EXACT SAME DateBatchSampler + cross_sectional_pairwise_ranking_loss + splits + seeds (7,19,37) as XTAI-FM R1 / V3.2 (eliminates generative token-CE vs ranking objective mismatch).",
+      "training_objective": "DateBatchSampler + cross_sectional_pairwise_ranking_loss (+ Huber/MSE calibration)",
+      "seeds": [
+        7,
+        19,
+        37
+      ],
+      "universes_and_folds": {
+        "panel_96_v2": [
+          "fold_2026"
+        ],
+        "panel_512_fixed": [
+          "fold_2024",
+          "fold_2025",
+          "fold_2026"
+        ]
+      },
+      "zero_subsampling": true,
+      "pretraining_overlap_caveat": "Retains fold-level Kronos pretraining overlap flags (2024 HIGH, 2025 UNVERIFIED, 2026 EXPLORATORY)."
+    },
+    "kronos_zs_32d_5s_full512": {
+      "arm_code": "K_ZS_FULL512",
+      "track": "A_ohlcva",
+      "category": "zero_shot_foundation_model",
+      "is_ensemble_diagnostic": false,
+      "description": "Official Kronos-base zero-shot (lookback=32, samples=5, genuine Kronos multi-sample paths only) evaluated on ALL 80,602 as-of-t rows (80,409 evaluable) of panel_512_fixed / fold_2026 with ZERO subsampling.",
+      "training_objective": "zero_shot_autoregressive",
+      "seeds": [
+        1729
+      ],
+      "universes_and_folds": {
+        "panel_512_fixed": [
+          "fold_2026"
+        ]
+      },
+      "zero_subsampling": true
+    },
+    "dlinear_rank": {
+      "arm_code": "B_DLINEAR",
+      "track": "A_ohlcva",
+      "category": "academic_sequence_baseline",
+      "is_ensemble_diagnostic": false,
+      "description": "Standard DLinear (moving-average trend/seasonal decomposition + linear temporal heads) on Track A OHLCVA, trained with identical DateBatchSampler + cross_sectional_pairwise_ranking_loss + seeds (7,19,37).",
+      "training_objective": "DateBatchSampler + cross_sectional_pairwise_ranking_loss",
+      "seeds": [
+        7,
+        19,
+        37
+      ],
+      "universes_and_folds": {
+        "panel_96_v2": [
+          "fold_2026"
+        ],
+        "panel_512_fixed": [
+          "fold_2024",
+          "fold_2025",
+          "fold_2026"
+        ]
+      }
+    },
+    "patchtst_rank": {
+      "arm_code": "B_PATCHTST",
+      "track": "A_ohlcva",
+      "category": "academic_sequence_baseline",
+      "is_ensemble_diagnostic": false,
+      "description": "Standard PatchTST (channel-independent patching + Transformer encoder) on Track A OHLCVA, trained with identical DateBatchSampler + cross_sectional_pairwise_ranking_loss + seeds (7,19,37).",
+      "training_objective": "DateBatchSampler + cross_sectional_pairwise_ranking_loss",
+      "seeds": [
+        7,
+        19,
+        37
+      ],
+      "universes_and_folds": {
+        "panel_96_v2": [
+          "fold_2026"
+        ],
+        "panel_512_fixed": [
+          "fold_2024",
+          "fold_2025",
+          "fold_2026"
+        ]
+      }
+    },
+    "v32_lgbm_orthogonal_fusion": {
+      "arm_code": "ENS_DIAG",
+      "track": "A_ohlcva",
+      "category": "orthogonal_ensemble_diagnostic",
+      "is_ensemble_diagnostic": true,
+      "description": "SEPARATELY LABELED ENSEMBLE DIAGNOSTIC (NEVER counted as a single-model win): validation-locked convex blend of daily rank-standardized v32_winner + lgbm_selected/lgbm_ranker, weight w in {0.0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0} chosen strictly on validation H5 close RankIC.",
+      "seeds": [
+        0
+      ],
+      "universes_and_folds": {
+        "panel_512_fixed": [
+          "fold_2024",
+          "fold_2025",
+          "fold_2026"
+        ],
+        "expanded_1500_asof": [
+          "fold_2024",
+          "fold_2025",
+          "fold_2026"
+        ]
+      },
+      "selection_rule": "blend weight locked strictly on validation fold H5 close RankIC; reported in dedicated ensemble section only"
+    }
+  },
+  "upstream_kronos_identity": {
+    "code_dir": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos",
+    "weights_dir": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos-base",
+    "tokenizer_dir": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos-Tokenizer-base",
+    "weights_safetensors_sha256": "abff193acab6db1a0368e9773e75799d11403b6d054ee6d5f0a11aeabc5f4b83",
+    "tokenizer_safetensors_sha256": "59d85f6af76a2c3b8240ea06cb21db4213b4eeca053f246b23e29cf832fc6bee"
+  },
+  "statistical_testing": {
+    "paired_bootstrap": {
+      "unit": "Complete daily cross-section differences on exact common keys",
+      "method": "Contiguous moving date-block percentile bootstrap, STRICTLY PER FOLD",
+      "primary_block_days": 10,
+      "sensitivity_block_days": [
+        5,
+        20
+      ],
+      "draws": 5000,
+      "seed": 739
+    },
+    "primary_contrasts": [
+      {
+        "id": "v32_winner_vs_r1",
+        "a": "v32_winner",
+        "b": "r1_date_ranking",
+        "scope": "primary_single_model"
+      },
+      {
+        "id": "v32_winner_vs_lgbm_selected",
+        "a": "v32_winner",
+        "b": "lgbm_selected",
+        "scope": "primary_single_model"
+      },
+      {
+        "id": "v32_winner_vs_kronos_rank_ft",
+        "a": "v32_winner",
+        "b": "kronos_rank_ft",
+        "scope": "primary_equal_objective"
+      },
+      {
+        "id": "r1_vs_kronos_rank_ft",
+        "a": "r1_date_ranking",
+        "b": "kronos_rank_ft",
+        "scope": "primary_equal_objective"
+      }
+    ],
+    "component_ablation_contrasts": [
+      {
+        "id": "c1_vs_r1",
+        "a": "v32_cs_context",
+        "b": "r1_date_ranking",
+        "scope": "component_ablation"
+      },
+      {
+        "id": "c2_vs_c1",
+        "a": "v32_cs_attn",
+        "b": "v32_cs_context",
+        "scope": "component_ablation"
+      },
+      {
+        "id": "c3_vs_c2",
+        "a": "v32_full",
+        "b": "v32_cs_attn",
+        "scope": "component_ablation"
+      },
+      {
+        "id": "c3_vs_r1",
+        "a": "v32_full",
+        "b": "r1_date_ranking",
+        "scope": "component_ablation"
+      }
+    ],
+    "holm_bonferroni_secondary_family": {
+      "alpha": 0.05,
+      "contrasts": [
+        {
+          "id": "v32_winner_vs_dlinear_rank",
+          "a": "v32_winner",
+          "b": "dlinear_rank",
+          "scope": "holm_secondary_family"
+        },
+        {
+          "id": "v32_winner_vs_patchtst_rank",
+          "a": "v32_winner",
+          "b": "patchtst_rank",
+          "scope": "holm_secondary_family"
+        },
+        {
+          "id": "v32_winner_vs_kronos_rank_ft",
+          "a": "v32_winner",
+          "b": "kronos_rank_ft",
+          "scope": "holm_secondary_family"
+        },
+        {
+          "id": "v32_winner_vs_kronos_zs_full512",
+          "a": "v32_winner",
+          "b": "kronos_zs_32d_5s_full512",
+          "scope": "holm_secondary_family"
+        },
+        {
+          "id": "v32_winner_vs_reversal20",
+          "a": "v32_winner",
+          "b": "reversal20",
+          "scope": "holm_secondary_family"
+        },
+        {
+          "id": "kronos_rank_ft_vs_kronos_zs_full512",
+          "a": "kronos_rank_ft",
+          "b": "kronos_zs_32d_5s_full512",
+          "scope": "holm_secondary_family"
+        }
+      ]
+    },
+    "separate_ensemble_diagnostic_contrasts": {
+      "separated_from_single_model_claims": true,
+      "contrasts": [
+        {
+          "id": "ens_vs_v32_winner",
+          "a": "v32_lgbm_orthogonal_fusion",
+          "b": "v32_winner",
+          "scope": "ensemble_diagnostic_only"
+        },
+        {
+          "id": "ens_vs_lgbm_selected",
+          "a": "v32_lgbm_orthogonal_fusion",
+          "b": "lgbm_selected",
+          "scope": "ensemble_diagnostic_only"
+        }
+      ]
+    }
+  },
+  "stopping_and_governance": [
+    "All V3.2 anti-leakage and Reverse-RED unit tests (tests/daily_k_forecast_v3/test_v32_cross_sectional_and_kronos_rank.py) MUST pass BEFORE full GPU Slot #5 training.",
+    "GPU usage MUST respect single-owner slot handoff and verify RTX 4070 8GB headroom via nvidia-smi.",
+    "Negative or null results MUST be reported verbatim with full CIs and Holm p-values; never swap test sets, metrics, or seeds.",
+    "Implementation agents NEVER self-declare independent audit pass; V3.2 ends at PENDING_INDEPENDENT_AUDIT with 2026-09-25+ holdout still SEALED."
+  ],
+  "workspace_integrity": {
+    "expected_branch": "codex/xtai-fm-v3-research",
+    "main_repo_matches_v30_baseline": true,
+    "tmp_gitignore": {
+      "worktree_root": "local_workspace",
+      "probe_path": "tmp/daily_k_forecast_v3/_gitignore_probe.parquet",
+      "gitignored": true,
+      "rule": ".gitignore:5:**/tmp/\ttmp/daily_k_forecast_v3/_gitignore_probe.parquet",
+      "stderr": ""
+    },
+    "env": {
+      "timestamp_utc": "2026-12-18T14:56:13.791819+00:00",
+      "python_version": "3.10.19",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "cpu_count": 32,
+      "packages": {
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pyarrow": "25.0.1",
+        "scipy": "1.15.3",
+        "scikit-learn": "1.7.2",
+        "lightgbm": "4.6.0",
+        "torch": "2.5.1+cu121",
+        "safetensors": "0.7.0",
+        "TA-Lib": "0.6.8",
+        "pytest": "9.1.1"
+      },
+      "cuda": {
+        "available": true,
+        "torch_cuda_version": "12.1",
+        "device_count": 1,
+        "device_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "total_vram_mb": 8187.5,
+        "free_vram_mb": 7056.0
+      }
+    }
+  }
+}

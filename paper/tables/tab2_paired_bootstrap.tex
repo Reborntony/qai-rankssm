@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Paired daily cross-section moving-block bootstrap tests on \texttt{panel\_512\_fixed} (H5 close RankIC differences on exact common keys; 10-trading-day primary block length, 5,000 draws, fixed seed 739; 5-day and 20-day block CIs reported in CSV artifacts). $p_{\text{Holm}}$ denotes per-fold Holm--Bonferroni adjusted $p$-values across the full suite contrast set ($^{*}$ $p<0.05$, $^{**}$ $p<0.01$, $^{***}$ $p<0.001$). Single-fold CIs in 2024 reflect the January 2024 China small-cap liquidity shock.}
+\label{tab:paired_bootstrap}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Fold 2024 (237d)} & \multicolumn{3}{c}{Fold 2025 (238d)} & \multicolumn{3}{c}{Fold 2026 (173d)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Contrast ($A - B$) & $\Delta$IC & 10d 95\% CI & $p_{\text{Holm}}$ & $\Delta$IC & 10d 95\% CI & $p_{\text{Holm}}$ & $\Delta$IC & 10d 95\% CI & $p_{\text{Holm}}$ \\
+\midrule
+Primary: C2 vs R1 & +0.0193 & [-0.0174, +0.0600] & 1.0000 & +0.0325 & [+0.0146, +0.0464] & 0.0048$^{**}$ & +0.0231 & [+0.0014, +0.0455] & 0.4377 \\
+Primary: C2 vs LGBM-Selected & +0.0156 & [-0.0223, +0.0549] & 1.0000 & +0.0375 & [+0.0162, +0.0555] & 0.0048$^{**}$ & +0.0324 & [+0.0073, +0.0589] & 0.2002 \\
+Primary: C2 vs Kronos-Rank-FT & +0.0411 & [-0.0058, +0.0819] & 0.9574 & +0.0440 & [+0.0208, +0.0605] & 0.0030$^{**}$ & +0.0171 & [-0.0072, +0.0452] & 1.0000 \\
+Equal-Obj: R1 vs Kronos-Rank-FT & +0.0218 & [-0.0238, +0.0584] & 1.0000 & +0.0115 & [-0.0029, +0.0241] & 0.3011 & -0.0060 & [-0.0241, +0.0190] & 1.0000 \\
+Ablation: C1 vs R1 (CS Context) & +0.0220 & [-0.0154, +0.0637] & 1.0000 & +0.0297 & [+0.0116, +0.0443] & 0.0056$^{**}$ & +0.0199 & [-0.0010, +0.0407] & 0.6079 \\
+Ablation: C2 vs C1 (Attn + FiLM) & -0.0027 & [-0.0067, +0.0008] & 1.0000 & +0.0028 & [+0.0004, +0.0045] & 0.0440$^{*}$ & +0.0032 & [-0.0018, +0.0085] & 1.0000 \\
+Ablation: C3 vs C2 (Open/MH Reg) & -0.0038 & [-0.0130, +0.0086] & 1.0000 & -0.0011 & [-0.0034, +0.0015] & 0.7802 & -0.0019 & [-0.0059, +0.0029] & 1.0000 \\
+Academic: C2 vs PatchTST-Rank & +0.0261 & [-0.0167, +0.0656] & 1.0000 & +0.0441 & [+0.0227, +0.0596] & 0.0030$^{**}$ & +0.0224 & [-0.0182, +0.0526] & 1.0000 \\
+Academic: C2 vs DLinear-Rank & +0.0326 & [-0.0116, +0.0864] & 1.0000 & +0.0404 & [+0.0168, +0.0583] & 0.0048$^{**}$ & +0.0237 & [-0.0041, +0.0449] & 0.6079 \\
+Zero-Shot: C2 vs Kronos-ZS (512) & -- & -- & -- & -- & -- & -- & +0.0688 & [+0.0326, +0.1077] & 0.0068$^{**}$ \\
+Obj-Rescue: Kronos-Rank vs ZS (512) & -- & -- & -- & -- & -- & -- & +0.0517 & [+0.0216, +0.0867] & 0.0480$^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

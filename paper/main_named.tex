@@ -1,0 +1,55 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.88]{helvet}
+\usepackage{courier}
+\usepackage[expansion=false]{microtype}
+\emergencystretch=2.0em
+\renewcommand{\_}{\textunderscore\discretionary{}{}{}}
+\AtBeginDocument{\begingroup\ttfamily\hyphenchar\font=`\-\endgroup}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{authblk}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\newif\ifanonymous
+\anonymousfalse
+\newcommand{\RepoURL}{\url{https://github.com/Reborntony/qai-rankssm}}
+
+\input{tables/paper_macros.tex}
+
+\title{\Large\bfseries qAi-RankSSM: Objective Alignment and Causal Cross-Sectional State-Space Ranking for Equity Return Prediction}
+
+\renewcommand\Authfont{\normalsize\bfseries}
+\renewcommand\Affilfont{\small\normalfont}
+
+\author[1,*]{VeryVale Hu}
+\author[2,$\dagger$]{Ge Husen}
+\author[1,$\dagger$]{Wang xiaolong}
+
+\affil[1]{FutuData Company, Hangzhou, China\\
+\texttt{veryvale@gmail.com}, \texttt{wxl@outlook.com}}
+\affil[2]{iFLYTEK, Hangzhou, China\\
+\texttt{2431199848@qq.com}}
+
+\date{\small qAi.OS Research \textbar{} Public Preprint Release \texttt{v0.1.0} \textbar{} December 2026\\
+\RepoURL}
+
+\begin{document}
+\maketitle
+\begingroup
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\footnotetext[1]{Equal contribution. Corresponding author: \texttt{veryvale@gmail.com}.}
+\footnotetext[2]{Equal contribution.}
+\endgroup
+\input{main_body.tex}
+\end{document}

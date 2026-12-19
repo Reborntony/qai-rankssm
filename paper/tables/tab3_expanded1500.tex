@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Large-scale causal universe scaling on \texttt{expanded\_1500\_asof} (1,500 A-share stocks sampled strictly as-of 2022-12-30, seed 83; 340,683 / 336,773 / 243,446 as-of-$t$ test rows = 920,902 total). Only the single architecture winner locked strictly on \texttt{panel\_512\_fixed} validation (\texttt{v32\_cs\_attn}) was evaluated here.}
+\label{tab:expanded1500}
+\setlength{\tabcolsep}{3.8pt}
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & 2024 & 2025 & 2026 & Mean & Open & Part. \\
+\midrule
+\textbf{qAi-RankSSM-CS (C2, Attn+FiLM)} & \textbf{0.0996} & \textbf{0.1493} & \textbf{0.0886} & \textbf{0.1125} & 0.0851 & 0.0783 \\
+qAi-RankSSM-Base (R1, DateRank) & 0.0991 & 0.1063 & 0.0670 & 0.0908 & 0.0676 & 0.0566 \\
+qAi-RankSSM-Base+OOF (R3) & 0.1031 & 0.1137 & 0.0563 & 0.0910 & 0.0677 & 0.0536 \\
+LightGBM-Selected (Val-Locked) & 0.1073 & 0.0937 & 0.0608 & 0.0873 & 0.0702 & 0.0420 \\
+Ridge Regression (Causal Track A) & 0.0802 & 0.0890 & 0.0096 & 0.0596 & 0.0431 & 0.0294 \\
+Reversal-20d (Pure Factor) & 0.0702 & 0.0767 & 0.0412 & 0.0627 & 0.0529 & -0.0001 \\
+\midrule
+CS+LGBM Fusion (Diag. Only)$^{\ddagger}$ & 0.1019 & 0.1493 & 0.0886 & 0.1133 & 0.0863 & 0.0791 \\
+\bottomrule
+\end{tabular}
+\end{table}

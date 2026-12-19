@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+tmp/
+local_data/
+local_intraday/
+*.pt
+*.pth
+*.safetensors
+*.parquet
+*.npy
+*.npz
+*.ckpt
+*.log

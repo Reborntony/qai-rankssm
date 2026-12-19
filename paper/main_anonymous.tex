@@ -1,0 +1,39 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.88]{helvet}
+\usepackage{courier}
+\usepackage[expansion=false]{microtype}
+\emergencystretch=2.0em
+\renewcommand{\_}{\textunderscore\discretionary{}{}{}}
+\AtBeginDocument{\begingroup\ttfamily\hyphenchar\font=`\-\endgroup}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\newif\ifanonymous
+\anonymoustrue
+\newcommand{\RepoURL}{\emph{[anonymized repository URL]}}
+
+\input{tables/paper_macros.tex}
+
+\title{\Large\bfseries qAi-RankSSM: Objective Alignment and Causal Cross-Sectional State-Space Ranking for Equity Return Prediction}
+
+\author{Anonymous Authors\\
+\small Double-Blind Review Preprint (arXiv Format)\\
+\small \emph{Code, synthetic CI panels, and aggregate results anonymized for review}}
+\date{Preprint Release v0.1.0 --- December 2026}
+
+\begin{document}
+\maketitle
+\input{main_body.tex}
+\end{document}

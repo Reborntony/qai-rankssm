@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qai-rankssm"
+version = "0.1.0"
+description = "qAi-RankSSM (qAi.OS Research): Offline reproducible research suite for causal cross-sectional state-space equity ranking."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+  { name = "VeryVale Hu", email = "veryvale@gmail.com" },
+  { name = "Ge Husen", email = "2431199848@qq.com" },
+  { name = "Wang xiaolong", email = "wxl@outlook.com" },
+]
+dependencies = [
+  "numpy>=2.0.0",
+  "pandas>=2.2.0",
+  "pyarrow>=18.0.0",
+  "scipy>=1.13.0",
+  "scikit-learn>=1.5.0",
+  "lightgbm>=4.5.0",
+  "torch>=2.4.0",
+  "safetensors>=0.4.5",
+  "TA-Lib>=0.6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Reborntony/qai-rankssm"
+Repository = "https://github.com/Reborntony/qai-rankssm"
+Issues = "https://github.com/Reborntony/qai-rankssm/issues"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "matplotlib>=3.9.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["daily_k_forecast_v3*", "daily_k_forecast_v2*"]
+
+[tool.setuptools.package-data]
+daily_k_forecast_v2 = ["catalog_103.txt"]
+daily_k_forecast_v3 = ["*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/daily_k_forecast_v3"]
+addopts = "-q"

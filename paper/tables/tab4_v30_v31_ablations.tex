@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Diagnostic ablations motivating qAi-RankSSM-CS. \textbf{Panel A (Stage A, \texttt{panel\_96\_v2} 2026)}: isolating intraday-minute filtering vs.~true minute signal across all common keys (15,704 rows), minute-present (11,825 rows), and minute-missing (3,879 rows) strata; missing-tolerant minute values (B2) do not outperform full-coverage daily B1 overall or on minute-present rows. \textbf{Panel B (Stage B, \texttt{panel\_512\_fixed} 3-fold)}: $2\times 2$ ablation of date-grouped pairwise ranking loss vs.~chronological OOF Ridge residual anchor; date-grouped ranking (R1 / qAi-RankSSM-Base) delivers large gains across all three folds, whereas the static linear residual anchor (R2/R3) decays sharply in 2026 as linear OOF Ridge collapses to 0.0250.}
+\label{tab:v30_v31_ablations}
+\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\begin{tabular}{@{}lrrrr|lrrrr@{}}
+\toprule
+\multicolumn{5}{c|}{Panel A: Minute Coverage Ablation (\texttt{panel\_96\_v2}, 2026)} & \multicolumn{5}{c}{Panel B: $2\times 2$ Objective Ablation (\texttt{panel\_512\_fixed})} \\
+\midrule
+Arm & All & Min=1 & Min=0 & Part. & Arm & 2024 & 2025 & 2026 & Mean \\
+\midrule
+B0 (Min-Filtered) & 0.0591 & 0.0664 & 0.0127 & 0.0048 & R0-Rand (Random) & 0.0813 & 0.1109 & 0.0631 & 0.0851 \\
+B1-EqSteps (Daily) & 0.0441 & 0.0543 & -0.0077 & -0.0010 & R0 (Date Sup.) & 0.0411 & 0.0497 & 0.0507 & 0.0472 \\
+B1 (Full Daily) & 0.0564 & 0.0734 & -0.0155 & 0.0232 & \textbf{R1 (Date Rank)} & 0.1038 & 0.1149 & 0.0874 & 0.1020 \\
+B2 (Minute Values) & 0.0514 & 0.0617 & 0.0127 & 0.0247 & R2 (OOF Resid.) & 0.0697 & 0.0828 & 0.0363 & 0.0629 \\
+B3 (Mask-Only) & 0.0488 & 0.0641 & 0.0028 & 0.0209 & R3 (Rank+Resid.) & 0.1071 & 0.1161 & 0.0794 & 0.1009 \\
+ & & & &  & OOF Base Ridge & 0.0752 & 0.0874 & 0.0250 & 0.0625 \\
+\bottomrule
+\end{tabular}
+\end{table*}

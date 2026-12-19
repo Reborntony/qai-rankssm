@@ -1,0 +1,618 @@
+{
+  "tier1_lock_bundle_sha256": "0b53945efc79761e67d390d2b1bff530173e9677ffc47232ddd62d1de7d2592d",
+  "lock_version": "xtai_fm_v3_tier1_option_b_lock_v1",
+  "locked_at_utc": "2026-12-19T02:48:41.680534+00:00",
+  "approval_record": {
+    "approved_by": "Human Sponsor / Author",
+    "approved_date": "2026-12-19",
+    "approved_option": "Option B — Tier 1 ONLY unsealed once with frozen fold_2026 weights (ZERO retuning)",
+    "tier1_window": {
+      "h5_origins_span": [
+        20260928,
+        20261210
+      ],
+      "expected_h5_origins": 49,
+      "last_realization_session": 20261217
+    },
+    "tier2_sealed": true,
+    "tier2_sealed_after_date": 20261217,
+    "tier2_required_future_sessions": 120
+  },
+  "milestone_commits": {
+    "v3_0": "495697ee685afba3a1b42f0a717b36959497282a",
+    "v3_1": "9364391a797da903b3e1f5cba2ad036a6ffd2af5",
+    "v3_2": "1921b17579afef350f94c499ff8650d30dda61bb"
+  },
+  "protocol_hashes": {
+    "v30_v31_protocol_sha256": "192537946f80ea31dda5a289e190afd096d5972cc13f25ab7df9c16917af5397",
+    "v32_protocol_sha256": "fdd55396a56c531be4aecb3adbc5eb1441e994f54790c4d5fa56a91c4e853623"
+  },
+  "frozen_fold_2026_checkpoints": {
+    "panel_512_fixed": {
+      "v32_cs_attn": {
+        "seed_7": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_attn__fold_2026__seed7.pt",
+            "size_bytes": 322676,
+            "sha256": "7f605a71e2dcdb8e0e909c209e14f7c759f0a6d109e8f94736447cf41dff29dc"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_attn__fold_2026__seed7_meta.json",
+            "size_bytes": 2478,
+            "sha256": "59fbe1818079dcf22487b89158be3a6dc436c8af62857260eb2d1154932b1efd"
+          }
+        },
+        "seed_19": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_attn__fold_2026__seed19.pt",
+            "size_bytes": 322778,
+            "sha256": "eecc1c46a0cab537990170d95da579a0f2daf57dea9f1381d9c3395c9766e870"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_attn__fold_2026__seed19_meta.json",
+            "size_bytes": 2477,
+            "sha256": "ca108420022ad9786cb42a92569c34491dec5904f6f7811faea7a2863a9a95f5"
+          }
+        },
+        "seed_37": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_attn__fold_2026__seed37.pt",
+            "size_bytes": 322778,
+            "sha256": "355a233ecde655c4e0887b5fd7ef24724fbf9d786b56d5548de36380decdd7e7"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_attn__fold_2026__seed37_meta.json",
+            "size_bytes": 2484,
+            "sha256": "c88bd8b393b75a8a6917cef34318e8ba04b763cf7c735c69e6b85786f54fd032"
+          }
+        }
+      },
+      "v32_cs_context": {
+        "seed_7": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_context__fold_2026__seed7.pt",
+            "size_bytes": 226366,
+            "sha256": "4b5e25b70d01fd450b1008a8735cc6f3e94e00a22855d4f5cd9a9746d2e262d6"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_context__fold_2026__seed7_meta.json",
+            "size_bytes": 2486,
+            "sha256": "b4d1570380f486929b48a39d4145a827b810f4b9ca0c0a1acd5225616e9a7180"
+          }
+        },
+        "seed_19": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_context__fold_2026__seed19.pt",
+            "size_bytes": 226440,
+            "sha256": "f02a2401fa0c125df43bcdfa7edc51aa33530743275e983d7e3391a6f93e5d6c"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_context__fold_2026__seed19_meta.json",
+            "size_bytes": 2489,
+            "sha256": "b1b749da45acf16735881ef21de7f27e72a250b947d21deb7e3a57af0ee58fda"
+          }
+        },
+        "seed_37": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_context__fold_2026__seed37.pt",
+            "size_bytes": 226440,
+            "sha256": "f76f4236a9001367cd18989dee17fdbb26f5a1b7144f5edd18ac9f76a3742179"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_cs_context__fold_2026__seed37_meta.json",
+            "size_bytes": 2489,
+            "sha256": "dab404622595e63d234c0e3df0f0df329d0267f46d55df62c28c756848509918"
+          }
+        }
+      },
+      "v32_full": {
+        "seed_7": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_full__fold_2026__seed7.pt",
+            "size_bytes": 322370,
+            "sha256": "049353d4b64ddf3c5378febf8b7803b18f78e17195cc4e9b31e232635e6d5a00"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_full__fold_2026__seed7_meta.json",
+            "size_bytes": 2555,
+            "sha256": "c7094058af25f590992d5178428f458534342eaa1e40478785cfb5e7c410d4cb"
+          }
+        },
+        "seed_19": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_full__fold_2026__seed19.pt",
+            "size_bytes": 322472,
+            "sha256": "ad99cd483d5bfd04f2840be0144c11adcb8782aa768fe40446ecc8c4a6f8a41c"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_full__fold_2026__seed19_meta.json",
+            "size_bytes": 2555,
+            "sha256": "bcba6a30daeaa4f595eaa3dda67b4342426f939f74c0948427c30a18d4662e29"
+          }
+        },
+        "seed_37": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_full__fold_2026__seed37.pt",
+            "size_bytes": 322472,
+            "sha256": "1d78c5e3cb96dbe5a9a4502c3053781c7fa23bb654110ad5fec5b4d8d41ce46a"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\panel512\\checkpoints\\v32_full__fold_2026__seed37_meta.json",
+            "size_bytes": 2556,
+            "sha256": "837cffa4a735c851216a556329c3353bf4016a2eca0be12d2d26de62fd25f0e2"
+          }
+        }
+      },
+      "r1_date_ranking": {
+        "seed_7": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\panel512\\checkpoints\\r1_date_ranking__fold_2026__seed7.pt",
+            "size_bytes": 179370,
+            "sha256": "6195e2155fe8cc20a82778a7bec676f8212fbb893ecca61291a1c819b4bac6ff"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\panel512\\checkpoints\\r1_date_ranking__fold_2026__seed7_meta.json",
+            "size_bytes": 3344,
+            "sha256": "191876a40d2cb3e10a47d68cc0ce3d6def8a88f3d1484e28be17868ad1c2fe1b"
+          }
+        },
+        "seed_19": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\panel512\\checkpoints\\r1_date_ranking__fold_2026__seed19.pt",
+            "size_bytes": 179422,
+            "sha256": "192be7d0b66594110965279ff0458d8e1e2fc67244bb025291d026b077a61452"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\panel512\\checkpoints\\r1_date_ranking__fold_2026__seed19_meta.json",
+            "size_bytes": 3346,
+            "sha256": "78454dcccbc77e9ebf3cd4c16569e1e4426b2fe8b83356fcd28ff1fc07cdc899"
+          }
+        },
+        "seed_37": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\panel512\\checkpoints\\r1_date_ranking__fold_2026__seed37.pt",
+            "size_bytes": 179422,
+            "sha256": "f295a6fc7ed4249f5ec8aeb621dfa2f809d9d911fe430613b2af5289fc4792ed"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\panel512\\checkpoints\\r1_date_ranking__fold_2026__seed37_meta.json",
+            "size_bytes": 3348,
+            "sha256": "5d08f2a25b177c7c06050dac3b5d79a8926d5774550ca9b94a2e87cc6e5bd0b1"
+          }
+        }
+      },
+      "dlinear_rank": {
+        "seed_7": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\dlinear_rank__fold_2026__seed7.pt",
+            "size_bytes": 392832,
+            "sha256": "d51b68f518b2a989088996af65d356a1cffca943e86f88762d2b89968b02dd6e"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\dlinear_rank__fold_2026__seed7_meta.json",
+            "size_bytes": 3396,
+            "sha256": "546ab9f0b6c04b5c6094ca11a266ba3aa8e69469b83723b1dd06893c882c0e0d"
+          }
+        },
+        "seed_19": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\dlinear_rank__fold_2026__seed19.pt",
+            "size_bytes": 392850,
+            "sha256": "0c112f83d249bf0ea572d93101e50f57256b5089b544e34a4a3a752478123cf5"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\dlinear_rank__fold_2026__seed19_meta.json",
+            "size_bytes": 3397,
+            "sha256": "d297af7157e3cfa950c2f4549ea8418543ab5a3a0977b578cd8156b6ff62bb2f"
+          }
+        },
+        "seed_37": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\dlinear_rank__fold_2026__seed37.pt",
+            "size_bytes": 392850,
+            "sha256": "0119da9c54e39a2fd0c46f5a0f6083fd5426594f7aa471cbad1da329d13d5763"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\dlinear_rank__fold_2026__seed37_meta.json",
+            "size_bytes": 3400,
+            "sha256": "65c4881302b964c5b954f7464fc1679f5a3aa355df9ebd6993b0978b3958b491"
+          }
+        }
+      },
+      "patchtst_rank": {
+        "seed_7": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\patchtst_rank__fold_2026__seed7.pt",
+            "size_bytes": 279994,
+            "sha256": "cb0fc7ae1b1ee2c81290afd7d09d3362dca990feebda3a3ad48142a26abe86ce"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\patchtst_rank__fold_2026__seed7_meta.json",
+            "size_bytes": 3404,
+            "sha256": "383b5e13ab807a3646509b4a57864ae60256e72350c65289196360c3b4607231"
+          }
+        },
+        "seed_19": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\patchtst_rank__fold_2026__seed19.pt",
+            "size_bytes": 280043,
+            "sha256": "fe433fc43d8adc601fefeabc48a5b6a254e0b8a04e9d977387edbb9f4a3ccecd"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\patchtst_rank__fold_2026__seed19_meta.json",
+            "size_bytes": 3406,
+            "sha256": "e5a238ee605f12da42405ef5070df83c0325b809e93d75aedfc13fa01fdad32e"
+          }
+        },
+        "seed_37": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\patchtst_rank__fold_2026__seed37.pt",
+            "size_bytes": 280043,
+            "sha256": "56be555a827c8db9c53b6d3eead19a10339314b65cb2435fa6e0d5af48a320c3"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\academic_baselines\\panel_512_fixed\\fold_2026\\checkpoints\\patchtst_rank__fold_2026__seed37_meta.json",
+            "size_bytes": 3409,
+            "sha256": "bc881c3c2c62cbffa751448671bd0a979539a7d39b3bf0f76c20316bbba93f8b"
+          }
+        }
+      },
+      "kronos_rank_ft": {
+        "seed_7": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\kronos_rank_ft\\panel_512_fixed\\fold_2026\\checkpoints\\kronos_rank_ft__fold_2026__seed7.pt",
+            "size_bytes": 2674425,
+            "sha256": "9569d9c937528d1aeecf1b10fc158d43f8dffba91d4f400dd744fd2be694ac0f"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\kronos_rank_ft\\panel_512_fixed\\fold_2026\\checkpoints\\kronos_rank_ft__fold_2026__seed7_meta.json",
+            "size_bytes": 8566,
+            "sha256": "630cd3f85f191e7bcafc509bd920f9ca16f65aad1dee720cadf87cf168508290"
+          }
+        },
+        "seed_19": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\kronos_rank_ft\\panel_512_fixed\\fold_2026\\checkpoints\\kronos_rank_ft__fold_2026__seed19.pt",
+            "size_bytes": 2674472,
+            "sha256": "a90a06c826925678dffebf19a785c8b639235de7d01069723fabca448ca45053"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\kronos_rank_ft\\panel_512_fixed\\fold_2026\\checkpoints\\kronos_rank_ft__fold_2026__seed19_meta.json",
+            "size_bytes": 8570,
+            "sha256": "7d737ae710caa889ed3e2d38cdf0a03670aa504cb9dc1c475d58bc9e4b18dab1"
+          }
+        },
+        "seed_37": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\kronos_rank_ft\\panel_512_fixed\\fold_2026\\checkpoints\\kronos_rank_ft__fold_2026__seed37.pt",
+            "size_bytes": 2674472,
+            "sha256": "66dd90b263eb7f315445151c8cad60f30f4968e05ebaa9017816732343333cd1"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\baselines_and_kronos_rank\\kronos_rank_ft\\panel_512_fixed\\fold_2026\\checkpoints\\kronos_rank_ft__fold_2026__seed37_meta.json",
+            "size_bytes": 8570,
+            "sha256": "103528dd5dd929a097de72c20a572eb5ab743f5c3557ce6870aa555e23567a86"
+          }
+        }
+      }
+    },
+    "expanded_1500_asof": {
+      "v32_cs_attn": {
+        "seed_7": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\expanded1500\\checkpoints\\v32_cs_attn__fold_2026__seed7.pt",
+            "size_bytes": 322676,
+            "sha256": "b92758f64db33b08087e372fa705b1cf12c0a28646523f11641cd6531e1dd8f8"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\expanded1500\\checkpoints\\v32_cs_attn__fold_2026__seed7_meta.json",
+            "size_bytes": 2487,
+            "sha256": "c75bdfd47ed157dedecb096aa72fe1da497b0a286a12bd82fd94f722a31436b1"
+          }
+        },
+        "seed_19": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\expanded1500\\checkpoints\\v32_cs_attn__fold_2026__seed19.pt",
+            "size_bytes": 322778,
+            "sha256": "348e01b4b03b24e32ddf96047fdb8efd2b632c5672d3162718769ddb83281f21"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\expanded1500\\checkpoints\\v32_cs_attn__fold_2026__seed19_meta.json",
+            "size_bytes": 2494,
+            "sha256": "8d7ee0ba1bf26035a1f6042b25183ee91326e75e96e2675c595cae644da62717"
+          }
+        },
+        "seed_37": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\expanded1500\\checkpoints\\v32_cs_attn__fold_2026__seed37.pt",
+            "size_bytes": 322778,
+            "sha256": "ab74c2d587ff7a3e29bd6890530961480a46edfcc73ef88924f28aaf0286f423"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\expanded1500\\checkpoints\\v32_cs_attn__fold_2026__seed37_meta.json",
+            "size_bytes": 2492,
+            "sha256": "c7e351797d8c20f7d760f1600e84b3a54ec8d7aa090287a395b17756fcf9631b"
+          }
+        }
+      },
+      "r1_date_ranking": {
+        "seed_7": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\expanded_1500\\checkpoints\\r1_date_ranking__fold_2026__seed7.pt",
+            "size_bytes": 179370,
+            "sha256": "6e64c7bd09a542ec0c0102ab6a5832c05338f742c44818371d8c6d58677243c6"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\expanded_1500\\checkpoints\\r1_date_ranking__fold_2026__seed7_meta.json",
+            "size_bytes": 3363,
+            "sha256": "f29a5f3b0a8b52d3b69af5ce5c0c41c0ea7ffd7dd03e5f1b56de20e5a52b6d60"
+          }
+        },
+        "seed_19": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\expanded_1500\\checkpoints\\r1_date_ranking__fold_2026__seed19.pt",
+            "size_bytes": 179422,
+            "sha256": "b605d1528135066cce0766ce3814400178884fc11ffe00822375bc821c9340eb"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\expanded_1500\\checkpoints\\r1_date_ranking__fold_2026__seed19_meta.json",
+            "size_bytes": 3363,
+            "sha256": "42b137614ca69731e3c4c7e253ef87994d21fa0a242debf5db78f0b6cce39516"
+          }
+        },
+        "seed_37": {
+          "checkpoint": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\expanded_1500\\checkpoints\\r1_date_ranking__fold_2026__seed37.pt",
+            "size_bytes": 179422,
+            "sha256": "efbaea200747ac1f1d5217fdf544750243dcbad83b9c77083af3f36b2bfb6822"
+          },
+          "meta": {
+            "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_v3_1_official\\v31\\expanded_1500\\checkpoints\\r1_date_ranking__fold_2026__seed37_meta.json",
+            "size_bytes": 3364,
+            "sha256": "afd07be8c43a2b772528ae1ecc1ff323d81af1567d222b002a802966a8deb1a6"
+          }
+        }
+      }
+    }
+  },
+  "upstream_kronos": {
+    "kronos_base_safetensors": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos-base\\model.safetensors",
+      "size_bytes": 409264008,
+      "sha256": "abff193acab6db1a0368e9773e75799d11403b6d054ee6d5f0a11aeabc5f4b83"
+    },
+    "kronos_base_config": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos-base\\config.json",
+      "size_bytes": 228,
+      "sha256": "77ebc3038b647709b92be002f801d72e1a385f4c8c2c5aa1cc6cf21fcfe44eb2"
+    },
+    "kronos_base_revision": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos-base\\revision.txt",
+      "size_bytes": 40,
+      "sha256": "01c3982ba7ce68290fe1f31462f0328b87a0471b840d663a8191b13d4c391551"
+    },
+    "kronos_tokenizer_safetensors": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos-Tokenizer-base\\model.safetensors",
+      "size_bytes": 15842368,
+      "sha256": "59d85f6af76a2c3b8240ea06cb21db4213b4eeca053f246b23e29cf832fc6bee"
+    },
+    "kronos_tokenizer_config": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos-Tokenizer-base\\config.json",
+      "size_bytes": 301,
+      "sha256": "2366e7ccfec76cbc19cf3c4c1b9c5d901be336ca1e83f2d2292c9bff381b77a2"
+    },
+    "kronos_tokenizer_revision": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos-Tokenizer-base\\revision.txt",
+      "size_bytes": 40,
+      "sha256": "83c9b89404fe2fe7af774c1742b4ba6ca7a984618d18e882e66df60164ed1640"
+    },
+    "kronos_code_init": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos\\model\\__init__.py",
+      "size_bytes": 412,
+      "sha256": "f8f856ca3fedadcaac97e196be23d1aeda1c3c9ffe8903d66d43ea3bcac6240c"
+    },
+    "kronos_code_kronos": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos\\model\\kronos.py",
+      "size_bytes": 30133,
+      "sha256": "0a5f90282e2039c2de0771473419715c845def154896dbd0f5747837e6241032"
+    },
+    "kronos_code_module": {
+      "path": "local_data\\tmp\\daily_k_forecast_v2\\upstream\\Kronos\\model\\module.py",
+      "size_bytes": 23426,
+      "sha256": "a07edbadc0e96804c8158c021bbc6063bb7cc43b34d7fc470d5c8ff2005a409f"
+    }
+  },
+  "protocol_and_decisions": {
+    "v30_protocol_json": {
+      "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_audit\\protocol.json",
+      "size_bytes": 20963,
+      "sha256": "378ddd86cf00dda572129a3055131bd7b53e407f2359feeafa804f11124dcb5b"
+    },
+    "v32_protocol_json": {
+      "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\v3_2_protocol.json",
+      "size_bytes": 28807,
+      "sha256": "27acabdedbfc58b25dfde393a3d75a13d7492a2ff7f1e5ce9604f66b575787c4"
+    },
+    "v32_val_locked_winner_json": {
+      "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\models\\v32_val_locked_winner.json",
+      "size_bytes": 944,
+      "sha256": "d34023ea5761a5d236bb8be302f3f033e5df39d736d8c671e721bb8d1eea75c6"
+    },
+    "fusion_audit_panel_512_fold_2026": {
+      "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\fusion_diagnostic\\panel_512_fixed\\v32_lgbm_orthogonal_fusion__fold_2026__audit.json",
+      "size_bytes": 1754,
+      "sha256": "e3d6dc1b6a2e570b1c97be8d98cdabbca29de942d8817b77486bdd2aebd43f70"
+    },
+    "fusion_audit_expanded_1500_fold_2026": {
+      "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_2_paper_grade\\fusion_diagnostic\\expanded_1500_asof\\v32_lgbm_orthogonal_fusion__fold_2026__audit.json",
+      "size_bytes": 1761,
+      "sha256": "bf241164aa2e3e3f809b9c98053d9cd7c3d61901932a96416b4419d13e357f9b"
+    },
+    "locked_v32_winner": "v32_cs_attn",
+    "locked_fusion_weights_fold_2026": {
+      "panel_512_fixed": {
+        "weight_v32": 0.7,
+        "weight_lgbm": 0.3,
+        "not_a_single_model_claim": true
+      },
+      "expanded_1500_asof": {
+        "weight_v32": 1.0,
+        "weight_lgbm": 0.0,
+        "not_a_single_model_claim": true
+      }
+    }
+  },
+  "tabular_fold_2026_parity_references": {
+    "panel_512_fixed": {
+      "baselines_fold_report": {
+        "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\panel_512_fixed\\fold_2026\\baselines_fold_report.json",
+        "size_bytes": 607312,
+        "sha256": "864bfcb8e612b75570509af68c44ed1babd2818062d0b1c0b6f96f4f8ad4f5f7"
+      },
+      "feature_input_manifest": {
+        "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\panel_512_fixed\\fold_2026\\feature_input_manifest.json",
+        "size_bytes": 3628,
+        "sha256": "e42735e79658498aae2c2360c4cd07dc95aedc0df018ada6b8b182d819cc406c"
+      },
+      "ridge_test_parquet": {
+        "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\panel_512_fixed\\fold_2026\\predictions\\ridge_seed_det_test.parquet",
+        "size_bytes": 13798256,
+        "sha256": "7cea12448028511b79fcf5f17b65dc286b1e0036e9d57e29a8049b74663704ab"
+      },
+      "lgbm_ranker_ensemble_test_parquet": {
+        "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\panel_512_fixed\\fold_2026\\predictions\\lgbm_ranker_ensemble_test.parquet",
+        "size_bytes": 12991746,
+        "sha256": "35a61bef60b7f911e8c7bccc4adbf748b63248359c7d5b68fc60144700c0b748"
+      },
+      "lgbm_selected_ensemble_test_parquet": {
+        "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\panel_512_fixed\\fold_2026\\predictions\\lgbm_selected_ensemble_test.parquet",
+        "size_bytes": 12991772,
+        "sha256": "86f0fdab7d8cfdda9a08d2425431e4f9c297ab030828b5e359bf24309562a6f6"
+      },
+      "parity_tolerance": 1e-06
+    },
+    "expanded_1500_asof": {
+      "baselines_fold_report": {
+        "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\expanded_1500_asof\\fold_2026\\baselines_fold_report.json",
+        "size_bytes": 609253,
+        "sha256": "fa2be10b90f114b99624537aae0bb7680faa7c824cd819b46578a02b975c4279"
+      },
+      "feature_input_manifest": {
+        "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\expanded_1500_asof\\fold_2026\\feature_input_manifest.json",
+        "size_bytes": 3629,
+        "sha256": "1bc9ed792a78366ef7d546ead8db28df7ece8cdffb767d3572e23856109b2b3c"
+      },
+      "ridge_test_parquet": {
+        "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\expanded_1500_asof\\fold_2026\\predictions\\ridge_seed_det_test.parquet",
+        "size_bytes": 38750822,
+        "sha256": "6136704b5042befa587b323408027ea856f1bbdf68fdafb11c18d205728b5dd0"
+      },
+      "lgbm_ranker_ensemble_test_parquet": {
+        "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\expanded_1500_asof\\fold_2026\\predictions\\lgbm_ranker_ensemble_test.parquet",
+        "size_bytes": 34919977,
+        "sha256": "86f19512c3f8fb574edd5ff352c7f8830d25c8731342955872d05391db3e0d67"
+      },
+      "lgbm_selected_ensemble_test_parquet": {
+        "path": "local_workspace\\tmp\\daily_k_forecast_v3\\v3_0_baselines\\expanded_1500_asof\\fold_2026\\predictions\\lgbm_selected_ensemble_test.parquet",
+        "size_bytes": 34920035,
+        "sha256": "7d62199f54a8a4c37fd2d3e58836f699160c3633075f0b47ab8bf2aa88ffa86d"
+      },
+      "parity_tolerance": 1e-06
+    }
+  },
+  "tier1_feed_metadata_only_inventory": {
+    "source_file": {
+      "path": "local_data\\data\\run03_rolling_inputs\\through_20261217\\daily_history.parquet",
+      "size_bytes": 46737459,
+      "sha256": "32a17780fc37763a8915556e638ffd8d21e95c3e347f2948a249ead7bc04b9d5"
+    },
+    "columns_in_parquet_schema": [
+      "code",
+      "date",
+      "raw_open",
+      "raw_high",
+      "raw_low",
+      "raw_close",
+      "physical_volume",
+      "amount",
+      "upper_limit_raw",
+      "lower_limit_raw",
+      "open",
+      "high",
+      "low",
+      "close",
+      "price_factor",
+      "price_comparable",
+      "trading_valid"
+    ],
+    "columns_read_during_lock": [
+      "code",
+      "date"
+    ],
+    "zero_price_or_return_columns_read": true,
+    "total_rows": 915438,
+    "total_sessions": 176,
+    "full_date_span": [
+      20260401,
+      20261217
+    ],
+    "warmup_le_20260924_sessions": 122,
+    "warmup_date_span": [
+      20260401,
+      20260924
+    ],
+    "tier1_post_20260924_rows": 281696,
+    "tier1_total_sessions": 54,
+    "tier1_session_span": [
+      20260928,
+      20261217
+    ],
+    "tier1_h5_origin_count": 49,
+    "tier1_h5_origin_span": [
+      20260928,
+      20261210
+    ],
+    "tier1_trailing_unlabeled_sessions": [
+      20261211,
+      20261214,
+      20261215,
+      20261216,
+      20261217
+    ],
+    "tier1_unique_codes_all": 5227,
+    "panel_512_universe_total_codes": 512,
+    "panel_512_codes_present_in_tier1": 475,
+    "expanded_1500_universe_total_codes": 1500,
+    "expanded_1500_codes_present_in_tier1": 1428
+  },
+  "workspace_integrity_at_lock": {
+    "expected_branch": "codex/xtai-fm-v3-research",
+    "main_repo_matches_v30_baseline": true,
+    "env": {
+      "timestamp_utc": "2026-12-19T02:48:47.273347+00:00",
+      "python_version": "3.10.19",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "cpu_count": 32,
+      "packages": {
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "pyarrow": "25.0.1",
+        "scipy": "1.15.3",
+        "scikit-learn": "1.7.2",
+        "lightgbm": "4.6.0",
+        "torch": "2.5.1+cu121",
+        "safetensors": "0.7.0",
+        "TA-Lib": "0.6.8",
+        "pytest": "9.1.1"
+      },
+      "cuda": {
+        "available": true,
+        "torch_cuda_version": "12.1",
+        "device_count": 1,
+        "device_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "total_vram_mb": 8187.5,
+        "free_vram_mb": 7056.0
+      }
+    }
+  }
+}
