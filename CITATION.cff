@@ -19,6 +19,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25411979"
     description: "Zenodo Preprint v0.1.0 DOI"
+  - type: other
+    value: "SSRN:7847259"
+    description: "SSRN Preprint Abstract ID (https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7847259)"
 repository-code: "https://github.com/Reborntony/qai-rankssm"
 url: "https://github.com/Reborntony/qai-rankssm"
 preferred-citation:
@@ -29,6 +32,7 @@ preferred-citation:
       given-names: "VeryVale"
       affiliation: "FutuData Company, Hangzhou, China"
       email: "veryvale@gmail.com"
+      orcid: "https://orcid.org/0009-0005-5303-1251"
     - family-names: "Ge"
       given-names: "Husen"
       affiliation: "iFLYTEK, Hangzhou, China"
@@ -45,6 +49,7 @@ authors:
     given-names: "VeryVale"
     affiliation: "FutuData Company, Hangzhou, China"
     email: "veryvale@gmail.com"
+    orcid: "https://orcid.org/0009-0005-5303-1251"
   - family-names: "Ge"
     given-names: "Husen"
     affiliation: "iFLYTEK, Hangzhou, China"

@@ -9,9 +9,10 @@
 **Part of qAi.OS Research** — Release **`v0.1.1`** (code archive) / **`v0.1.0`** (preprint PDF)  
 **Repository:** https://github.com/Reborntony/qai-rankssm  
 **Preprint DOI (Zenodo):** https://doi.org/10.5281/zenodo.25411979 (all versions: https://doi.org/10.5281/zenodo.25411978)  
+**SSRN Preprint:** https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7847259 (`Abstract ID 7847259`, submitted Dec 20, 2026)  
 **Software DOI (Zenodo):** https://doi.org/10.5281/zenodo.25412665 (all versions: https://doi.org/10.5281/zenodo.25412664)  
 **Authors (equal contribution):**
-- **VeryVale Hu** (Corresponding Author) — FutuData Company, Hangzhou, China (`veryvale@gmail.com`)
+- **VeryVale Hu** (Corresponding Author, ORCID: [`0009-0005-5303-1251`](https://orcid.org/0009-0005-5303-1251)) — FutuData Company, Hangzhou, China (`veryvale@gmail.com`)
 - **Ge Husen** — iFLYTEK, Hangzhou, China (`2431199848@qq.com`)
 - **Wang xiaolong** — FutuData Company, Hangzhou, China (`wxl@outlook.com`)
 
@@ -159,6 +160,6 @@ See `daily_k_forecast_v3/README.md` for full CLI flags and `daily_k_forecast_v3/
   year={2026},
   doi={10.5281/zenodo.25411979},
   url={https://doi.org/10.5281/zenodo.25411979},
-  note={Zenodo Preprint v0.1.0 (concept DOI: 10.5281/zenodo.25411978); Software archive v0.1.1 (DOI: 10.5281/zenodo.25412665, concept DOI: 10.5281/zenodo.25412664). qAi.OS Research (FutuData Company and iFLYTEK, Hangzhou, China). Equal contributions.}
+  note={Zenodo Preprint v0.1.0 (concept DOI: 10.5281/zenodo.25411978); SSRN Abstract ID 7847259 (https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7847259); Software archive v0.1.1 (DOI: 10.5281/zenodo.25412665, concept DOI: 10.5281/zenodo.25412664). qAi.OS Research (FutuData Company and iFLYTEK, Hangzhou, China). Equal contributions.}
 }
 ```
